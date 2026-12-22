@@ -2,1055 +2,279 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<title>Banca</title>
+<meta name="claude:search" content="Banca é uma app para registar sessões de poker. Adicionas, editas e apagas sessões de cash ou torneios com quanto entraste e quanto saíste, e vês o gráfico da banca e o lucro por tipo de jogo. Visual moderno em cartões, escuro ou claro. Também conhecida como poker bankroll tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Registo de Apostas Pro — V4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
-:root{--bg:#0e1a2b;--card:#f3f1ee;--line:#d9d5cf;--tx:#0e1a2b;--mut:#6b7280;--or:#f59e2a;--gr:#1f9d55;--rd:#d93a3a;--nv:#0e1a2b;--lt:#f3f1ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
+:root{--bg:#efefef;--card:#fff;--ink:#121212;--mute:#7c7c7c;--line:#e2e2e2;--win:#0b9b52;--loss:#ff4d4d;--acc:#d6001c;--on:#fff;--chip:#ececec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--card:#161616;--ink:#f5f5f5;--mute:#8a8a8a;--line:#262626;--win:#35d07f;--loss:#ff5a5a;--acc:#e4002b;--on:#fff;--chip:#212121}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--card:#161616;--ink:#f5f5f5;--mute:#8a8a8a;--line:#262626;--win:#35d07f;--loss:#ff5a5a;--acc:#e4002b;--on:#fff;--chip:#212121}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--lt);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-#app{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:26px;margin:8px 0 4px}h1::before{content:"";display:inline-block;width:30px;height:26px;background:var(--or);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);margin-right:10px;vertical-align:-3px}h1 span{color:var(--or);border-bottom:4px solid var(--lt)}
-.mut{color:#aab4c3;font-size:14px}.card .mut{color:#6b7280}
-.card{background:var(--card);color:var(--tx);border:1px solid var(--line);border-left:6px solid var(--or);border-radius:6px;padding:14px;margin:12px 0}
-.card[hidden]{display:none}
-input,select{width:100%;background:#fff;color:var(--nv);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:16px;margin:4px 0}
-input:focus,select:focus{outline:2px solid var(--or);border-color:var(--or)}
-label{display:block;font-size:13px;color:var(--mut);flex:1}
-.row{display:flex;gap:8px;align-items:flex-end}
-button{font:inherit;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;background:#e2ded8;color:var(--nv)}
-.pri{background:var(--or);color:#000;font-weight:700;width:100%;margin-top:8px}
-.ghost{background:transparent;border:1px dashed var(--line);color:var(--mut);width:100%;margin:4px 0}
-.x{padding:10px 12px}
-.pf{display:flex;justify-content:space-between;width:100%;margin:8px 0;padding:16px;background:var(--card);color:var(--tx);border:0;border-left:6px solid var(--or);border-radius:6px;font-weight:600}
-.pf small{color:var(--mut);font-weight:400}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.st{background:var(--card);color:var(--tx);border-left:6px solid var(--or);border-radius:6px;padding:12px}
-.st b{display:block;font-size:22px}.st span{font-size:12px;color:var(--mut)}
-.pos{color:var(--gr)}.neg{color:var(--rd)}.or{color:#c9780a}
-.tabs{display:flex;gap:8px;margin:14px 0 4px}
-.tabs button{flex:1}.tabs .on{background:var(--or);color:#000;font-weight:700}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.leg{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
-.final{display:flex;justify-content:space-between;margin:8px 0;font-size:15px}
-.bet .top{display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:700}
-.t-won{background:#d8f0e1;color:#14733d}.t-lost{background:#f8dcdc;color:#a82525}.t-void{background:#e2ded8;color:#6b7280}.t-open{background:#fde6c0;color:#9a5b00}
-.ln{font-size:14px;display:flex;justify-content:space-between;padding:3px 0}
-.acts{display:flex;gap:6px;margin-top:8px}.acts button{flex:1;padding:8px;font-size:14px}
-.w{background:#d8f0e1;color:#14733d}.l{background:#f8dcdc;color:#a82525}
-.back{background:none;padding:0;color:var(--or)}
-
-
-
-
-.nav{display:flex;gap:6px;margin:14px 0 8px}.nav button{flex:1;padding:12px 4px;font-weight:700;font-size:14px}.nav .on{background:var(--or);color:var(--nv)}
-.calh{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{text-align:center;font-size:12px;color:#aab4c3}
-.cd{background:var(--card);color:var(--tx);border-radius:6px;min-height:58px;padding:4px;font-size:12px;border:2px solid transparent;cursor:pointer;overflow:hidden}
-.cd.e{background:transparent;cursor:default}.cd.on{border-color:var(--or)}.cd.td>b{color:#c9780a}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:1px}
-.d-won{background:var(--gr)}.d-lost{background:var(--rd)}.d-open{background:var(--or)}.d-void{background:#9aa0a6}
-.cd small{display:block;font-weight:700;font-size:11px}
-h3{margin:18px 0 6px;font-size:16px}
-summary{cursor:pointer;font-weight:600}
-.cd.sm{min-height:0}
-.wlb{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e2ded8}.wlb i{display:block;height:100%}
-.sq{display:inline-block;width:22px;height:22px;border-radius:4px;margin:2px}
-.vs{display:flex;gap:8px;align-items:center}.vs span{font-weight:700;color:#c9780a}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.scr{max-height:340px;overflow-y:auto}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}.chk input{width:auto;margin:0}
-.vmb{background:transparent;border:1px solid var(--or);color:var(--or);padding:6px 10px;font-size:13px;font-weight:700}
-body.vm{--bg:#2b1a4d}body.vm .vmb{background:var(--or);color:var(--nv)}
-.vmbn{background:var(--or);color:var(--nv);font-weight:700;font-size:13px;padding:8px 12px;border-radius:6px;margin:8px 0}
-.bar{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-
-/* BetTracker Pro — extensões responsivas */
-.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.nav button{font-size:13px;min-width:0;border-radius:8px}
-.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.pillrow button{padding:7px 11px;font-size:13px;border-radius:20px}
-.pillrow .on{background:var(--or);font-weight:700}
-.metric-note{font-size:12px;color:#6b7280;margin:5px 0}
-.note{border-left:3px solid var(--or);padding:8px 10px;background:#f9eddd;color:#49321a;font-size:13px;border-radius:4px;margin:10px 0}
-.mini-chart{width:100%;height:auto;display:block}
-.scroll-table{overflow-x:auto}
-.tbl{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-.tbl th,.tbl td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
-.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal;min-width:75px}
-.tbl th{font-size:11px;color:var(--mut)}
-.t-partial{background:#fce3cd;color:#985113}.t-cashout{background:#dce6ff;color:#244887}
-.legstatus{background:#eeeae4;border-radius:6px;padding:8px;margin:7px 0}
-.legstatus .row{align-items:center}
-.legstatus label{flex:1}
-small.mono,.mono{font-variant-numeric:tabular-nums}
-@media(max-width:365px){.nav button{font-size:12px;padding:10px 2px}.stats{gap:6px}.st{padding:9px}.st b{font-size:18px}.acts{flex-wrap:wrap}}
-
-/* Campos decimais sem setas de incrementar / decrementar */
-input[type="number"]{-moz-appearance:textfield;appearance:textfield}
-input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-/* Biblioteca de gráficos HTML/SVG, sem ligação à internet */
-.gfilters{background:var(--card);border-left:6px solid var(--or);color:var(--tx);padding:12px;border-radius:8px;margin:12px 0}
-.gfilters label{font-size:12px}
-.ggroup{font-size:17px;border-bottom:1px solid #526070;padding:15px 0 5px;margin:17px 0 10px}
-.ggrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.gcard{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:13px;min-width:0;overflow:hidden}
-.gcard h4{font-size:15px;margin:0 0 12px;line-height:1.3}
-.gempty{font-size:13px;color:var(--mut);text-align:center;padding:30px 5px}
-.gbarrow{display:grid;grid-template-columns:minmax(80px,130px) minmax(0,1fr) 77px;gap:8px;align-items:center;margin:10px 0}
-.gbarlabel{font-size:12px;line-height:1.22;overflow-wrap:anywhere}
-.gbarlabel small{display:block;color:var(--mut);font-size:10px;margin-top:2px}
-.gbartrack{height:17px;background:#e2ded8;border-radius:4px;position:relative;overflow:hidden}
-.gbarzero{height:100%;width:1px;background:#948b7e;position:absolute;top:0;z-index:2}
-.gbarfill{height:100%;position:absolute;top:0;min-width:0;border-radius:3px}
-.gbarvalue{font-weight:700;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gdonut{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.gdonut svg{width:165px;height:165px;flex:0 0 165px}
-.glegend{font-size:12px;flex:1;min-width:125px}
-.glegenditem{display:flex;align-items:center;gap:7px;margin:7px 0}
-.gswatch{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 12px}
-.glegenditem b{margin-left:auto;font-variant-numeric:tabular-nums}
-.gline{width:100%;height:auto;display:block}
-.gscroll{overflow-x:auto;padding:2px 0 8px}
-.gcolumns{display:flex;gap:9px;min-width:max-content;align-items:stretch;height:208px;border-bottom:1px solid #c9c2ba;padding:0 3px}
-.gcolumn{display:flex;flex-direction:column;align-items:center;width:57px;flex:0 0 57px}
-.gcolvalue{height:24px;font-size:10px;white-space:nowrap;font-weight:700;display:flex;align-items:flex-start}
-.gcolpositive,.gcolnegative{height:70px;display:flex;width:100%;justify-content:center}
-.gcolpositive{align-items:flex-end;border-bottom:1px dashed #b5ada3}
-.gcolnegative{align-items:flex-start}
-.gcolbar{width:26px;border-radius:4px 4px 0 0}
-.gcolnegative .gcolbar{border-radius:0 0 4px 4px}
-.gcollabel{height:37px;max-width:59px;text-align:center;font-size:10px;line-height:1.2;padding-top:6px;overflow-wrap:anywhere}
-.hist-dots{display:flex;flex-wrap:wrap;gap:4px;max-height:66px;overflow-y:auto;padding:2px}
-.hist-dot{width:11px;height:11px;border-radius:50%;flex:none}
-.hist-card{padding:10px 12px}
-.hist-card .gkey{margin-top:6px;justify-content:flex-start;gap:12px}
-.hist-card .gkey i{border-radius:50%}
-.gdots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
-.gdot{aspect-ratio:1/1;border-radius:5px;min-height:15px}
-.gheat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(7,1fr);gap:5px;grid-auto-flow:column}
-.gheat span{aspect-ratio:1/1;border-radius:4px;background:#e2ded8;min-height:12px}
-.gkey{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;margin:9px 0 0}
-.gkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
-@media(min-width:650px){#app{max-width:900px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gwide{grid-column:1/-1}}
-@media(max-width:380px){.gbarrow{grid-template-columns:76px minmax(0,1fr) 67px;gap:5px}.gbarlabel{font-size:11px}.gbarvalue{font-size:11px}}
-
-/* V4 — navegação simplificada e estatísticas de leitura rápida */
-#app{max-width:720px;padding:12px 14px 28px}
-body{font-size:15px;line-height:1.4}
-h3{font-size:15px;margin:12px 0 7px}
-.card{margin:9px 0;padding:12px;border-radius:10px;border-left-width:4px}
-.app-brand{display:flex;align-items:baseline;gap:8px;margin:11px 0 10px;flex-wrap:wrap}
-.app-brand b{font-size:19px;line-height:1.15}
-.app-brand small{color:#aab4c3;font-size:11px;margin-left:auto}
-.app-mark{color:var(--or);font-size:19px}
-.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:5px 0}
-.nav button{font-size:14px;border-radius:9px;padding:11px 6px}
-.page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
-.page-heading h2{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:0}
-.page-heading p{font-size:12px;color:#aab4c3;margin:3px 0 0}
-.action-btn{background:var(--or);font-size:13px;font-weight:700;white-space:nowrap;padding:9px 11px;border-radius:9px}
-.subtle-btn{background:transparent;border:1px solid #8090a5;color:#f3f1ee;font-size:12px;padding:8px;white-space:nowrap}
-.link-action{background:none;padding:3px 0;color:var(--or);font-size:13px;font-weight:700}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.section-title h3{margin:10px 0 4px}
-.stats{gap:7px}
-.st{border-radius:10px;border-left-width:3px;padding:10px 11px;min-width:0}
-.st b{font-size:clamp(17px,5vw,23px);line-height:1.15;overflow-wrap:anywhere}
-.st span{font-size:11px;line-height:1.25;display:block;margin-top:4px}
-.tight-stats .st,.highlight-stats .st{min-height:67px}
-.fine-meta{color:#aab4c3;font-size:11px;line-height:1.5;margin:8px 0 12px}
-.graph-panel{padding:8px 10px}
-.bank-quick .st{min-height:62px}
-.compact-note{grid-column:span 2;width:100%;font-size:13px}
-.compact-filter{display:flex;justify-content:flex-end;margin:6px 0 12px}
-.compact-filter label{display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:12px;color:#aab4c3;flex:0 0 auto}
-.compact-filter select{width:auto;min-width:112px;padding:7px 28px 7px 10px;margin:0;font-size:13px;border-radius:8px}
-.analysis-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#293b52;border-radius:11px;padding:5px;margin:8px 0}
-.analysis-switch button{color:#dce3ec;background:transparent;border-radius:8px;padding:8px;font-weight:700;font-size:13px}
-.analysis-switch button.on{background:var(--or);color:#101725}
-.fold{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}
-.fold>summary{list-style:none;position:relative;font-size:14px;padding:12px 37px 12px 13px;font-weight:700;cursor:pointer}
-.fold>summary::-webkit-details-marker{display:none}
-.fold>summary:after{content:'⌄';font-size:19px;position:absolute;right:14px;top:7px;color:#b16b12;transition:transform .2s}
-.fold[open]>summary:after{transform:rotate(180deg)}
-.fold[open]>summary{border-bottom:1px solid var(--line)}
-.fold-content{padding:8px 12px 10px}
-.fold .calh{margin:8px}
-.fold .cal{padding:8px}
-.fold .card{margin:5px 0;border-left:0}
-.compact-stat-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
-.compact-stat-row:last-child{border:0}
-.cr-name{flex:1;min-width:0;overflow-wrap:anywhere}
-.cr-name small{font-size:11px;color:var(--mut);display:block;margin-top:2px}
-.cr-values{text-align:right;flex:0 0 auto}
-.cr-values b{font-size:14px;white-space:nowrap}
-.cr-values small{display:block;color:var(--mut);font-size:11px}
-.small-empty{color:var(--mut);font-size:12px;padding:7px 0;margin:0}
-.mini-heading{font-size:12px;font-weight:700;padding:9px 0 4px;color:#5c6470}
-[data-stat-group][hidden]{display:none!important}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.compare-grid>div{border-radius:8px;padding:10px;background:#e7e5e1;min-width:0}
-.compare-grid small,.compare-grid span{display:block;color:#606975;font-size:11px;line-height:1.3}
-.compare-grid b{display:block;font-size:17px;margin:4px 0;overflow-wrap:anywhere}
-.compact-select{font-size:12px}.compact-select select{font-size:13px;padding:8px}
-.graph-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);color:var(--tx);padding:10px;border-radius:9px;margin:9px 0 12px}
-.graph-toolbar label{font-size:11px;min-width:0}
-.graph-toolbar select{font-size:13px;padding:8px;margin-top:5px}
-.ggroup{font-size:16px;margin:10px 0 7px;padding:3px 0 9px}
-.ggrid{gap:9px}.gcard{padding:12px}.gcard h4{font-size:14px;margin:0 0 8px}
-.backup-fold .card{border:0;box-shadow:none}
-.acts{flex-wrap:wrap}.acts button{flex:1 1 26%;min-width:64px;padding:7px;font-size:12px}
-.card .ln{font-size:13px;gap:8px}.card .ln span{min-width:0;overflow-wrap:anywhere}
-@media(max-width:370px){.st b{font-size:17px}.app-brand small{display:none}.page-heading h2{font-size:19px}.action-btn{font-size:12px;padding:8px}}
-@media(min-width:650px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* Resumo de greens no painel inicial */
-.green-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
-.green-calendar .weekday{text-align:center;color:#687386;font-size:11px;font-weight:700}
-.green-day{min-width:0;min-height:47px;border:1px solid #ddd8d1;border-radius:7px;background:#eeeae5;color:#14243a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;font-size:12px;cursor:pointer}
-.green-day .daynum{font-weight:700}.green-day small{font-size:10px;font-weight:700}
-.green-day.day-win{background:#d7f2df;border-color:#6ecb8a;color:#146536}
-.green-day.day-loss{background:#f9dede;border-color:#e59a9a;color:#9b2727}
-.green-day.day-even{background:#fceac9;border-color:#e7b96e;color:#82560c}
-.green-day.day-open{background:#fff4dc;border-color:#e9c88a;color:#805d17}
-.green-day.day-today{outline:2px solid #f59e2a;outline-offset:1px}
-.green-day:focus-visible{outline:3px solid #f59e2a}
-.green-day-empty{visibility:hidden}
-.green-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.green-cal-head h3{margin:0}.green-cal-head button{padding:5px 11px;font-weight:700}
-.green-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;color:#5d6877;font-size:11px}
-.green-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.green-summary{font-size:12px;color:#6b7280;margin-top:9px}
-.green-mode{display:flex;gap:6px;margin:12px 0 4px}.green-mode button{flex:1;padding:8px;font-weight:700}.green-mode button.active{background:#f59e2a}
-.weekly-results{display:grid;gap:7px;margin-top:10px}.week-result{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #ded8d0;border-radius:8px;background:#eeeae5;padding:11px;color:#14243a}.week-result.day-win{background:#d7f2df}.week-result.day-loss{background:#f9dede}.week-result.day-even{background:#fceac9}.week-result small{display:block;color:#687386;margin-top:3px}.week-result strong{white-space:nowrap}
-.profit-interactive svg{width:100%;height:auto;display:block}.profit-detail{background:#eeeae5;color:#14243a;border-radius:7px;padding:9px;font-size:13px}
-
-.market-frequency-list{display:grid;gap:7px}
-.market-frequency-item{border:1px solid #ded8d0;border-radius:9px;background:#f5f2ee;overflow:hidden}
-.market-frequency-item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;color:#14243a}
-.market-frequency-item>summary::-webkit-details-marker{display:none}
-.market-frequency-title{font-weight:700;min-width:0;overflow-wrap:anywhere}
-.market-frequency-title small{display:block;font-size:12px;font-weight:600;margin-top:3px}
-.market-frequency-count{font-weight:700;white-space:nowrap;color:#14243a}
-.market-green{color:#19844c}.market-red{color:#ce3838}.market-neutral{color:#7a8190}
-.market-frequency-matches{border-top:1px solid #ded8d0;padding:0 12px}
-.market-match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e3dfda;font-size:13px;color:#14243a}
-.market-match:last-child{border-bottom:0}
-.market-match>div{min-width:0;overflow-wrap:anywhere}
-.market-match small{display:block;color:#6b7280;margin-top:3px}
-.market-match>span{white-space:nowrap;font-size:12px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.35 "Bricolage Grotesque",system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+.top{border-top:4px solid var(--acc);padding-top:14px;display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-weight:600;font-size:14px}
+.big{font-weight:800;font-size:clamp(52px,17vw,84px);line-height:1;letter-spacing:-.045em;margin:10px 0 12px}
+.pill{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--chip);font-weight:600;font-size:14px}
+.win{color:var(--win)}.loss{color:var(--loss)}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-top:14px}
+h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tile{background:var(--card);border-radius:18px;padding:12px 14px}
+.tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.tile span{font-size:12px;color:var(--mute)}
+svg{display:block;width:100%;height:auto}
+.cat{padding:10px 0}.cat+.cat{border-top:1px solid var(--line)}
+.cat .r{display:flex;justify-content:space-between;font-weight:600}
+.cat .t{height:8px;border-radius:9px;background:var(--chip);margin:8px 0 5px;overflow:hidden}
+.cat .t i{display:block;height:100%;border-radius:9px}
+.cat small,.sub{color:var(--mute);font-size:12.5px}
+.it{display:flex;width:100%;align-items:center;gap:12px;padding:12px 0;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.it:first-of-type{border-top:0}
+.ic{width:40px;height:40px;border-radius:13px;background:var(--chip);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.it .m{flex:1;min-width:0}.it .m div{font-weight:600}
+.it .m small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it b{font-weight:800}
+.empty{color:var(--mute);padding:6px 0}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:56px;padding:0 24px;border:0;border-radius:99px;background:var(--acc);color:var(--on);font:800 16px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 14px;font-size:20px;font-weight:800}
+.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:600 15px inherit;font-family:inherit;padding:9px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink)}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:14px;padding:13px;appearance:none}
+input:focus,select:focus{outline:0;border-color:var(--acc)}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.go{width:100%;margin-top:20px;padding:15px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font:800 16px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+.del{width:100%;margin-top:10px;padding:13px;border:0;border-radius:16px;background:none;color:var(--loss);font:600 15px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+.del.arm{background:var(--loss);color:#fff}
+#msg{color:var(--loss);font-size:13px;min-height:18px;margin-top:10px}
+.calc{padding:14px 12px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-size:18px;font-weight:800}
+.cal-h button{width:38px;height:38px;border-radius:12px;border:0;background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
+.cal-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cal-s div{background:var(--chip);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.cal-s b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 42px;gap:3px}
+.ch{font-size:11px;color:var(--mute);text-align:center;font-weight:600;padding:2px 0}
+.cd{min-height:68px;border-radius:9px;background:var(--chip);padding:3px;display:flex;flex-direction:column;gap:1px;cursor:pointer;overflow:hidden}
+.cd.e{background:none;cursor:default}
+.cd.w{background:color-mix(in srgb,var(--win) 16%,var(--card))}
+.cd.l{background:color-mix(in srgb,var(--loss) 16%,var(--card))}
+.cd.t{outline:2px solid var(--acc)}
+.dn{font-size:10.5px;color:var(--mute);font-weight:600}
+.cs{font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:-.02em;border-radius:5px;padding:0 1px;white-space:nowrap}
+.cw{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border-radius:9px;border:1px dashed var(--line);letter-spacing:-.02em;overflow:hidden}
+.lnk{background:none;border:0;color:var(--mute);font:600 13px "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+input[type=range]{padding:0;background:none;border:0;height:34px;border-radius:0;cursor:pointer}
+input[type=range]:focus{border:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(to right,var(--acc) var(--p,0%),var(--chip) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:var(--chip)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:9px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.dh label{margin:0}.dh b{font-size:17px;font-weight:800}
+.dt{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.bt{padding:11px 16px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:600 14px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+#bk{display:none;width:100%;margin-top:10px;padding:12px;border:2px solid transparent;border-radius:14px;background:var(--chip);color:var(--ink);font:12px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+#bk:focus{outline:0;border-color:var(--acc)}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<main>
+  <div class="top"><span>Banca</span><button class="lnk" id="chg">Banca inicial</button></div>
+  <div class="big" id="bank">0,00 €</div>
+  <span class="pill" id="pl">—</span>
+
+  <div class="card" id="setup" style="display:none"><h2>Banca inicial</h2><div style="display:flex;gap:8px"><input id="start" inputmode="decimal" placeholder="ex.: 20,00" style="flex:1;min-width:0"><button class="go" id="startSave" style="margin:0;width:auto;padding:0 22px">Guardar</button></div><div class="sub" style="margin-top:8px" id="startMsg">Defines uma vez e depois fica escondida. Podes mudar quando quiseres.</div></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card"><h2>Evolução da banca</h2><div id="chart"></div></div>
+  <div class="card calc"><h2>Calendário</h2><div id="cal"></div></div>
+  <div class="card"><h2>Resultado por tipo de jogo</h2><div id="cats"></div></div>
+  <div class="card"><h2>Sessões</h2><div id="list"></div></div>
+<div class="card"><h2>Dados e backup</h2><div class="sub" style="margin-bottom:12px">Para passar para outro dispositivo: gera o código aqui, abre a app no outro dispositivo, toca em Importar e cola o código.</div><div style="display:flex;gap:8px"><button class="bt" id="exp">Gerar código</button><button class="bt" id="imp">Importar</button></div><textarea id="bk" rows="5" spellcheck="false"></textarea><button class="go" id="bkGo" style="display:none">Importar e substituir</button><div class="sub" id="bkMsg" style="margin-top:10px"></div></div>
+</main>
+<button class="fab" id="fab">+ Sessão</button>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <h3 id="ttl">Nova sessão</h3>
+  <div class="seg" id="kind"><button data-k="cash" class="on">Cash</button><button data-k="torneio">Torneio</button></div>
+  <div id="cashF">
+    <label for="stake">Blinds</label>
+    <select id="stake"><option value="0,01/0,02">0,01 / 0,02 · entrada mín. 2 €</option><option value="0,02/0,05">0,02 / 0,05 · entrada mín. 4 €</option><option value="outro">Outro…</option></select>
+    <input id="other" placeholder="ex.: 0,05/0,10" style="display:none;margin-top:8px">
+  </div>
+  <div class="row">
+    <div><label for="inn" id="innL">Entrei com (€)</label><input id="inn" inputmode="decimal" placeholder="0,00"></div>
+    <div><label for="out" id="outL">Saí com (€)</label><input id="out" inputmode="decimal" placeholder="0,00"></div>
+  </div>
+  <div class="row">
+    <div><label for="date">Data</label><input id="date" type="date"></div>
+    <div><label for="note">Nota</label><input id="note" placeholder="opcional"></div>
+  </div>
+  <div class="dh"><label for="dur">Duração da sessão</label><b id="durV">0 min</b></div>
+  <input type="range" id="dur" min="0" max="120" step="5" value="0">
+  <div class="dt"><span>0</span><span>30</span><span>60</span><span>90</span><span>120 min</span></div>
+  <div id="msg"></div>
+  <button class="go" id="save">Guardar</button>
+  <button class="del" id="del" style="display:none">Apagar sessão</button>
+  <button class="del" id="cancel" style="color:var(--mute)">Cancelar</button>
+</div></div>
+
 <script>
-var KEY="apostas-v1";
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{profiles:[],cur:null}}catch(e){return{profiles:[],cur:null}}}
-var TEAMDB={
-"Inglaterra":["Arsenal","Aston Villa","Bournemouth","Brentford","Brighton","Chelsea","Coventry City","Crystal Palace","Everton","Fulham","Hull City","Ipswich Town","Leeds United","Liverpool","Manchester City","Manchester United","Newcastle","Nottingham Forest","Sunderland","Tottenham"],
-"Espanha":["Alavés","Athletic Bilbao","Atlético de Madrid","Barcelona","Celta de Vigo","Deportivo da Corunha","Elche","Espanyol","Getafe","Levante","Málaga","Osasuna","Racing Santander","Rayo Vallecano","Real Betis","Real Madrid","Real Sociedad","Sevilha","Valência","Villarreal"],
-"Itália":["Atalanta","Bolonha","Cagliari","Como","Fiorentina","Frosinone","Génova","Inter de Milão","Juventus","Lazio","Lecce","Milan","Monza","Nápoles","Parma","Roma","Sassuolo","Torino","Udinese","Veneza"],
-"Alemanha":["Augsburg","Bayer Leverkusen","Bayern Munique","Borussia Dortmund","Borussia Mönchengladbach","Colónia","Eintracht Frankfurt","Elversberg","Estugarda","Friburgo","Hamburgo","Hoffenheim","Mainz","Paderborn","RB Leipzig","Schalke 04","Union Berlin","Werder Bremen"],
-"França":["Angers","Auxerre","Brest","Estrasburgo","Le Havre","Le Mans","Lens","Lille","Lorient","Lyon","Marselha","Mónaco","Nice","Paris FC","Paris Saint-Germain","Rennes","Toulouse","Troyes"],
-"Portugal":["Académico de Viseu","Alverca","Arouca","Benfica","Braga","Casa Pia","Estoril Praia","Estrela da Amadora","Famalicão","Gil Vicente","Marítimo","Moreirense","Nacional","Porto","Rio Ave","Santa Clara","Sporting","Vitória de Guimarães"],
-"Países Baixos":["ADO Den Haag","Ajax","AZ Alkmaar","Cambuur","Excelsior","Feyenoord","Fortuna Sittard","Go Ahead Eagles","Groningen","Heerenveen","NEC Nijmegen","PEC Zwolle","PSV","Sparta Rotterdam","Telstar","Twente","Utrecht","Willem II"]};
-TEAMDB["Ténis (ATP)"]=["Jannik Sinner","Alexander Zverev","Carlos Alcaraz","Ben Shelton","Daniil Medvedev","Flavio Cobolli","Felix Auger-Aliassime","Alex de Minaur","Frances Tiafoe","Arthur Fils","Rafael Jodar","Novak Djokovic","Alejandro Davidovich Fokina","Taylor Fritz","Tommy Paul","Jakub Mensik","Brandon Nakashima","Learner Tien","Alexander Bublik","Jiri Lehecka","Francisco Cerundolo","Andrey Rublev","Luciano Darderi","Casper Ruud","Karen Khachanov","Lorenzo Musetti","Alexander Blockx","Joao Fonseca","Tomas Martin Etcheverry","Hubert Hurkacz","Alejandro Tabilo","Valentin Vacherot","Ignacio Buse","Arthur Fery","Ugo Humbert","Matteo Arnaldi","Alex Michelsen","Botic Van De Zandschulp","Stefanos Tsitsipas","Cameron Norrie","Zizou Bergs","Daniel Merida","Matteo Berrettini","Arthur Gea","Mariano Navone","Quentin Halys","Denis Shapovalov","Luca Van Assche","Sebastian Baez","Thiago Agustin Tirante","Jaume Munar","Nuno Borges","Juan Manuel Cerundolo","Adolfo Daniel Vallejo","Raphael Collignon","Jaime Faria","Miomir Kecmanovic","Jan-Lennard Struff","Yannick Hanfmann","Tallon Griekspoor","Arthur Rinderknech","Roman Andres Burruchaga","Ethan Quinn","Fabian Marozsan","Daniel Altmaier","Vit Kopriva","Martin Landaluce","Mattia Bellucci","Titouan Droguet","Roman Safiullin","Facundo Diaz Acosta","Tomas Machac","James Duckworth","Pablo Carreno Busta","Camilo Ugo Carabelli","Hamad Medjedovic","Zachary Svajda","Kamil Majchrzak","Adrian Mannarino","Alex Molcan","Sebastian Korda","Aleksandar Kovacevic","Damir Dzumhur","Marin Cilic","Kyrian Jacquet","Rinky Hijikata","Jacob Fearnley","Marcos Giron","Lorenzo Sonego","Marco Trungelliti","Yunchaokete Bu","Chak Lam Coleman Wong","Hugo Gaston","Corentin Moutet","Dino Prizmic","Toby Samuel","Adam Walton","Terence Atmane","Jenson Brooksby","Benjamin Bonzi","Michael Zheng","Jesper de Jong","Zsombor Piros","Lloyd Harris","Henrique Rocha","Yibing Wu","Martin Damm","Aleksandr Shevchenko","Sho Shimabukuro","Valentin Royer","Thiago Seyboth Wild","Dane Sweeny","Jan Choinski","Gustavo Heide","Nicolas Mejia","Aleksandar Vukic","Christopher O'Connell","Hugo Dellien","Dalibor Svrcina","Emilio Nava","Otto Virtanen","Sebastian Ofner","Grigor Dimitrov","Rei Sakamoto","Pedro Martinez","Alexei Popyrin","Patrick Kypson","Nikoloz Basilashvili","Shintaro Mochizuki","Francisco Comesana","Alexandre Muller","Max Alcala Gurri","Stefanos Sakellaridis","Nishesh Basavareddy","Federico Cina","Laslo Djere","Jurij Rodionov","Matej Dodig","Pablo Llamas Ruiz","Stan Wawrinka","Marton Fucsovics","Vilius Gaubas","Ilia Simakin","Andrea Pellegrino","Giovanni Mpetshi Perricard","Francesco Passaro","Michael Mmoh","Borna Gojo","Gabriel Diallo","Mark Lajal","Cristian Garin","Clement Chidekh","Chris Rodesch","Nikolas Sanchez Izquierdo","Tomas Barrios Vera","Daniil Glinka","Jack Draper","Clement Tabur","Darwin Blanch","SoonWoo Kwon","Tom Gentzsch","Dusan Lajovic","Elmer Moller","Marco Cecchinato","Reilly Opelka","Andrea Guerrieri","Stefano Travaglia","Lukas Neumayer","Tristan Schoolkate","Zhizhen Zhang","Francesco Maestrelli","Pavel Kotov","Joel Josef Schwaerzler","Alex Bolt","Vitaliy Sachko","Eliot Spizzirri","Juan Carlos Prado Angelo","Gauthier Onclin","Taro Daniel","Bernard Tomic","Sascha Gueymard Wayenburg","Alexis Galarneau","Gianluca Cadenasso","Guido Ivan Justo","Inaki Montes-De La Torre","Felix Balshaw","Nicolai Budkov Kjaer","Joao Lucas Reis Da Silva","Lautaro Midon","Diego Dedura","Jack Pinnington Jones","Jan Kumstat","David Jorda Sanchis","Moise Kouame","Mika Brunold","Keegan Smith","Liam Draxl","Facundo Mena","Gonzalo Bueno","Tristan Boyer","Timofey Skatov","Harold Mayot","Andre Ilagan","Juan Pablo Varillas","Max Houkes","Zdenek Kolar","Luka Pavlovic","Braden Shick","Edas Butvilas","Federico Agustin Gomez","Pol Martin Tiffon","Alex Barrena","Harry Wendelken","Maks Kasnikowski","Rio Noguchi","J.J. Wolf","Chun-Hsin Tseng","Colton Smith","Remy Bertola","Henry Searle","Ilya Ivashka","Kimmer Coppejans","Jerome Kym","Andy Andrade","Marat Sharipov","Marvin Moeller","Felix Gill","Elias Ymer","Mackenzie McDonald","Raul Brancaccio","Lorenzo Giustino","Alejandro Moro Canas","Liam Broady","Maxim Mrva","Daniel Rincon","Thiago Monteiro","Andrej Nedic","Jay Clarke","Roberto Bautista Agut","Matheus Pucinelli De Almeida","Luca Nardi","Hayato Matsuoka","Matteo Martineau","Leandro Riedi","Luka Mikrut","Philip Henning","James McCabe","Juncheng Shang","Billy Harris","Matthew Dellavedova","Dominic Stricker","Dylan Dietrich","Juan Manuel La Serna","Buvaysar Gadamauri","Genaro Alberto Olivieri","Max Basing","Franco Roncadelli","August Holmgren","Roberto Carballes Baena","Frederico Ferreira Silva","Kilian Feldbausch","Max Hans Rehberg","Rodrigo Pacheco Mendez","Charles Broom","Matias Soto","Igor Ribeiro Marcondes","Yoshihito Nishioka","Murphy Cassone","Martin Krumich","Mili Poljicak","Hynek Barton","Yu Hsiou Hsu","Petr Nesterov","Johannus Monday","Yanki Erel","Raphael Perot","Florent Bax","Fajing Sun","Oliver Crawford","Mert Alkaya","Daniel Michalski","Federico Bondioli","Oliver Tarvet","Stefan Dostanic","Ugo Blanchet","Filippo Romano"];
-TEAMDB["Ténis (especialistas de pares)"]=["Marcelo Arevalo","Mate Pavic","Neal Skupski","Joe Salisbury","Rajeev Ram","Harri Heliovaara","Henry Patten","Lloyd Glasspool","Julian Cash","Evan King","Christian Harrison","Marcel Granollers","Horacio Zeballos","Nikola Mektic","Wesley Koolhof","Simone Bolelli","Andrea Vavassori","Sander Gille","Joran Vliegen","Kevin Krawietz","Tim Puetz","Jamie Murray","Michael Venus","Edouard Roger-Vasselin","Pierre-Hugues Herbert"];
-TEAMDB["NBA"]=["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","Los Angeles Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"];
-TEAMDB["Euroliga"]=["Anadolu Efes","ASVEL","Baskonia","Barcelona","Bayern Munique","Beşiktaş","Crvena Zvezda","Dubai Basketball","Fenerbahçe","Hapoel Tel Aviv","Maccabi Tel Aviv","Olimpia Milano","Olympiacos","Panathinaikos","Paris Basketball","Partizan","Real Madrid","Valencia Basket","Virtus Bologna","Zalgiris Kaunas"];
-var TEAMS=[];Object.keys(TEAMDB).forEach(function(k){TEAMDB[k].forEach(function(x){if(TEAMS.indexOf(x)<0)TEAMS.push(x)})});
-var ALIAS={"man city":"Manchester City","man utd":"Manchester United","man united":"Manchester United","spurs":"Tottenham","tottenham hotspur":"Tottenham","newcastle united":"Newcastle","brighton and hove albion":"Brighton","brighton hove albion":"Brighton","bayern":"Bayern Munique","bayern munich":"Bayern Munique","bayern munchen":"Bayern Munique","fc bayern munchen":"Bayern Munique","psg":"Paris Saint-Germain","atletico madrid":"Atlético de Madrid","atletico":"Atlético de Madrid","barca":"Barcelona","fc barcelona":"Barcelona","real madrid cf":"Real Madrid","celta":"Celta de Vigo","celta vigo":"Celta de Vigo","athletic":"Athletic Bilbao","athletic club":"Athletic Bilbao","betis":"Real Betis","sociedad":"Real Sociedad","sevilla":"Sevilha","valencia":"Valência","deportivo":"Deportivo da Corunha","deportivo la coruna":"Deportivo da Corunha","juve":"Juventus","napoli":"Nápoles","inter":"Inter de Milão","inter milan":"Inter de Milão","internazionale":"Inter de Milão","ac milan":"Milan","genoa":"Génova","bologna":"Bolonha","venezia":"Veneza","dortmund":"Borussia Dortmund","bvb":"Borussia Dortmund","gladbach":"Borussia Mönchengladbach","monchengladbach":"Borussia Mönchengladbach","leipzig":"RB Leipzig","leverkusen":"Bayer Leverkusen","stuttgart":"Estugarda","vfb stuttgart":"Estugarda","koln":"Colónia","cologne":"Colónia","fc koln":"Colónia","freiburg":"Friburgo","sc freiburg":"Friburgo","hamburg":"Hamburgo","hamburger sv":"Hamburgo","bremen":"Werder Bremen","frankfurt":"Eintracht Frankfurt","schalke":"Schalke 04","marseille":"Marselha","olympique marseille":"Marselha","monaco":"Mónaco","as monaco":"Mónaco","strasbourg":"Estrasburgo","olympique lyonnais":"Lyon","sporting cp":"Sporting","sporting lisboa":"Sporting","fc porto":"Porto","sc braga":"Braga","sl benfica":"Benfica","vitoria sc":"Vitória de Guimarães","guimaraes":"Vitória de Guimarães","vitoria guimaraes":"Vitória de Guimarães","estoril":"Estoril Praia","amadora":"Estrela da Amadora","estrela amadora":"Estrela da Amadora","academico viseu":"Académico de Viseu","psv eindhoven":"PSV","az":"AZ Alkmaar","nec":"NEC Nijmegen","zwolle":"PEC Zwolle","sparta":"Sparta Rotterdam","fc twente":"Twente","fc utrecht":"Utrecht","fc groningen":"Groningen","sixers":"Philadelphia 76ers","76ers":"Philadelphia 76ers","cavs":"Cleveland Cavaliers","mavs":"Dallas Mavericks","wolves":"Minnesota Timberwolves","blazers":"Portland Trail Blazers","okc":"Oklahoma City Thunder","estrela vermelha":"Crvena Zvezda","red star":"Crvena Zvezda","zalgiris":"Zalgiris Kaunas"};
-function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
-var NT=TEAMS.map(nrm);
-function canon(n){
-  var t=String(n||"").trim();if(t.indexOf("/")>=0)return t.split("/").map(function(x){return canon(x)}).filter(Boolean).join(" / ");var u=nrm(t);if(!u)return t;
-  if(ALIAS[u])return ALIAS[u];
-  var i=NT.indexOf(u);if(i>=0)return TEAMS[i];
-  if(u.length>=4){var c=[];for(var j=0;j<NT.length;j++){if(NT[j].indexOf(u+" ")===0)c.push(TEAMS[j])}if(c.length===1)return c[0];c=[];for(var k=0;k<NT.length;k++){if(NT[k].slice(-(u.length+1))===" "+u)c.push(TEAMS[k])}if(c.length===1)return c[0]}
-  return t;
-}
-function allTeams(){var a=TEAMS.slice();(S.teams||[]).forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a.sort(function(x,y){return x.localeCompare(y,"pt")})}
-var S=load();migrate();
-function splitTeam(s){var p=String(s||"").split(/\s*\/\s*|\s+vs\.?\s+/i).map(function(x){return x.trim()}).filter(Boolean);return{t1:p[0]||"",t2:p[1]||""}}
-function disp(l){return[l.t1,l.t2].filter(Boolean).join(" vs ")}
-function addSaved(k,v){v=(v||"").trim();if(!v||v==="Sem nome")return;S[k]=S[k]||[];if(!S[k].some(function(x){return x.toLowerCase()===v.toLowerCase()}))S[k].push(v)}
-function migrate(){
-  S.teams=S.teams||[];S.markets=S.markets||[];S.sports=S.sports||[];var ot=S.teams;S.teams=[];ot.forEach(function(t){addSaved("teams",canon(t))});
-  S.profiles.forEach(function(p){
-    p.bank=p.bank||{initial:null,transactions:[]};
-    if(!Array.isArray(p.bank.transactions))p.bank.transactions=[];
-    if(p.bank.initial!==null&&(!Number.isFinite(+p.bank.initial)||+p.bank.initial<0))p.bank.initial=null;
-    // Apostas e banca mantidas; etiquetas antigas deixam de fazer parte do registo.
-    delete p.strategies;
-    p.bets.forEach(function(b){
-      delete b.strategy;
-      b.legs.forEach(function(l){
-    if(l.t1===undefined){var s=splitTeam(l.team);l.t1=s.t1;l.t2=s.t2}l.t1=canon(l.t1);l.t2=canon(l.t2);
-    if(!l.sport)l.sport="Futebol";l.team=disp(l)||"Sem nome";addSaved("sports",l.sport);addSaved("teams",l.t1);addSaved("teams",l.t2);addSaved("markets",l.market)})})});
-  save();
-}
-function mkLeg(a,b,m,o,sp){var l={t1:canon(a.trim()),t2:canon(b.trim()),market:m.trim(),odd:o,sport:(sp&&sp!=="__o"?sp:"Futebol").trim()};l.team=disp(l)||"Sem nome";return l}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alert("Não foi possível guardar os dados neste navegador. Exporta imediatamente uma cópia de segurança e verifica o espaço disponível.");return false}}
+(function(){
+var KEY='caderno-banca-v1',S={start:0,sessions:[]},kind='cash',editId=null,armed=false;
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&p.sessions)S=p}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
-var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var eur=function(n){return(n<0?"-":"")+Math.abs(n).toFixed(2).replace(".",",")+" €"};
-var o2=function(n){return (+n).toFixed(2).replace(".",",")};
-var pad=function(n){return(n<10?"0":"")+n};
-var iso=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
-var today=function(){return iso(new Date())};
-var bdate=function(b){return b.d||iso(new Date(+b.id.slice(1)))};
-var fdate=function(i){var p=String(i||today()).split("-");return p[2]+"/"+p[1]+"/"+p[0]};
-var MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-var BASE=["Resultado final (1X2)","Dupla hipótese","Mais de 2,5 golos","Menos de 2,5 golos","Ambas marcam","Handicap","Marcador","Cantos","Cartões","Outro"];
-var P=function(){return S.profiles.filter(function(p){return p.id===S.cur})[0]};
-var TAB="dash",TYPE="s",SEL=null,CM={y:new Date().getFullYear(),m:new Date().getMonth()},F={team:"",market:"",min:"",max:"",res:"",sport:""},fm={stake:"",bonus:"",d:today(),sport:"Futebol"},legs=[],EDIT=null,sf={t1:"",t2:"",m:"",o:""};
-var DASH_RANGE="30", COMPARE_MODE="month";
-function newLegs(){legs=[{t1:"",t2:"",market:"",odd:"",sport:"Futebol"},{t1:"",t2:"",market:"",odd:"",sport:"Futebol"}]}
-newLegs();
-function backupCard(){return '<div class="card"><b>Cópia de segurança</b><p class="mut" style="margin:4px 0 8px">Exporta os teus dados para um ficheiro e importa-os noutro aparelho ou endereço.</p><div class="row"><button onclick="exportData()">Exportar</button><button onclick="$(\'imp\').click()">Importar</button></div><input id="imp" type="file" accept=".json,application/json" hidden onchange="importData(this)"></div>'}
-function exportData(){var b=new Blob([JSON.stringify(S)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="apostas-"+today()+".json";document.body.appendChild(a);a.click();a.remove()}
-function importData(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.profiles)||!d.profiles.every(function(p){return p&&Array.isArray(p.bets)&&p.bets.every(function(b){return b&&Array.isArray(b.legs)&&b.legs.length>0})}))throw 0;if(!confirm("Importar vai substituir os dados deste aparelho. Continuar?"))return;S=d;migrate();save();vmApply();app()}catch(e){alert("Ficheiro inválido.")}}
-  ;r.readAsText(f)}
-function stk(b){return S.view>0?S.view:b.stake}
-function closed(b){return b.status!=="open"}
-function actualPayout(b){
-  if(!closed(b))return 0;
-  if(b.payout!==undefined&&b.payout!==null&&Number.isFinite(+b.payout))return Math.max(0,+b.payout);
-  if(b.status==="won")return (+b.stake)*(+b.odd);
-  if(b.status==="void")return +b.stake;
-  return 0;
-}
-function realProfit(b){return closed(b)?actualPayout(b)-(+b.stake):0}
-function realStk(b){return +b.stake||0}
-function money(n){return Math.round((+n+Number.EPSILON)*100)/100}
-function formatPct(v){return Number.isFinite(v)?pc(v)+"%":"—"}
-function roi(A){return A.st?A.pr/A.st*100:NaN}
-function pctClass(v){return v>=0?'pos':'neg'}
-function vmLabel(){return S.view>0?"Visualização: "+S.view+" €":"Visualização"}
-function vmBanner(){return S.view>0?'<div class="vmbn">Modo visualização · todas as apostas a '+S.view+' € (valores simulados)</div>':""}
-function vmApply(){document.body.className=S.view>0?"vm":""}
-function vmToggle(){var p=$("vmp");if(p.innerHTML){p.innerHTML="";return}p.innerHTML='<div class="card"><label>Valor fixo por aposta (€)<input id="vmv" type="number" inputmode="decimal" placeholder="Ex.: 100" value="'+(S.view>0?S.view:"")+'"></label><div class="row"><button class="pri" onclick="vmSet()">Aplicar</button><button onclick="vmOff()" style="margin-top:8px">Voltar ao real</button></div></div>'}
-function vmSet(){var v=+$("vmv").value;if(!(v>0))return alert("Indica um valor superior a 0.");S.view=v;save();vmApply();app()}
-function vmOff(){S.view=0;save();vmApply();app()}
-function profit(b){return closed(b)?(realProfit(b)/realStk(b))*stk(b):0}
-function markets(){var s=BASE.slice();(S.markets||[]).forEach(function(m){if(s.indexOf(m)<0)s.push(m)});return s}
-var SPB=["Futebol","Ténis","Basquetebol","Andebol","Voleibol"];
-function sports(){var s=SPB.slice();(S.sports||[]).forEach(function(x){if(s.indexOf(x)<0)s.push(x)});return s}
-function sportSel(cur,selC,txtC){cur=cur||"Futebol";var o=sports(),other=o.indexOf(cur)<0;return '<select onchange="'+selC+'">'+o.map(function(s){return '<option'+(s===cur?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'<option value="__o"'+(other?" selected":"")+'>Outro…</option></select>'+(other?'<input placeholder="Qual desporto?" value="'+esc(cur==="__o"?"":cur)+'" oninput="'+txtC+'">':"")}
-function spS(v){fm.sport=v;$("sp_s").innerHTML=sportSel(fm.sport,"spS(this.value)","spT(this.value)")}
-function spT(v){fm.sport=v}
-function spL(i,v){legs[i].sport=v;renderLegs()}
-function dl(){var o=function(a){return a.map(function(m){return '<option value="'+esc(m)+'">'}).join("")};return '<datalist id="mk">'+o(markets())+'</datalist><datalist id="tm">'+o(allTeams())+'</datalist>'}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
+function f2(n){return Math.abs(n).toFixed(2).replace('.',',')}
+function eur(n,sg){return(n<0?'−':(sg&&n>0?'+':''))+f2(n)+' €'}
+function cls(n){return n>0?'win':n<0?'loss':''}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function label(s){return s.kind==='cash'?'Cash '+s.stake:'Torneio'}
+function dt(d){var a=d.split('-');return a[2]+'/'+a[1]+'/'+a[0].slice(2)}
+function sorted(){return S.sessions.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id})}
 
-function app(){
-  if(!P()){S.cur=null;$("app").innerHTML=homeHTML();return}
-  $("app").innerHTML='<div class="topbar"><button class="back" onclick="goHome()">← Perfis</button><button class="vmb" onclick="vmToggle()">'+vmLabel()+'</button></div><div id="vmp"></div>'+vmBanner()+'<div class="app-brand"><span class="app-mark">◆</span><b>'+esc(P().name)+'</b><small>Registo de Apostas Pro</small></div><div class="nav" id="nav"></div><main id="view"></main>';
-  renderNav();renderView();
+function chart(){
+  var ss=sorted(),pts=[{v:S.start,d:'início'}],c=S.start;
+  ss.forEach(function(s){c+=s.out-s.inn;pts.push({v:c,d:dt(s.date)})});
+  if(pts.length<2){$('chart').innerHTML='<div class="empty">O gráfico aparece com a primeira sessão.</div>';return}
+  var W=600,H=210,L=8,R=8,T=14,B=24,vs=pts.map(function(p){return p.v}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);
+  if(mx-mn<1){mx+=.5;mn-=.5}var pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+  var n=pts.length,X=function(i){return L+(W-L-R)*i/(n-1)},Y=function(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))};
+  var d=pts.map(function(p,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)}).join(' ');
+  var last=pts[n-1],up=last.v>=S.start,col=up?'var(--win)':'var(--loss)',ys=Y(S.start);
+  var g='<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+col+';stop-opacity:.35"/><stop offset="1" style="stop-color:'+col+';stop-opacity:0"/></linearGradient></defs>';
+  g+='<path d="'+d+' L'+X(n-1)+' '+(H-B)+' L'+X(0)+' '+(H-B)+'Z" fill="url(#gr)"/>';
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys+'" y2="'+ys+'" stroke="var(--mute)" stroke-dasharray="3 5" opacity=".6"/>';
+  g+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  g+='<circle cx="'+X(n-1)+'" cy="'+Y(last.v)+'" r="6" fill="'+col+'"/><circle cx="'+X(n-1)+'" cy="'+Y(last.v)+'" r="11" fill="'+col+'" opacity=".2"/>';
+  g+='<text x="'+L+'" y="'+(H-5)+'" font-size="12" fill="var(--mute)">'+pts[0].d+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end" font-size="12" fill="var(--mute)">'+last.d+'</text>';
+  $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução da banca">'+g+'</svg>';
 }
 
-function homeHTML(){
-  var h='<h1>Registo de <span>Apostas</span></h1><p class="mut">Escolhe um perfil ou cria o teu.</p>';
-  S.profiles.forEach(function(p){h+='<button class="pf" onclick="openProfile(\''+p.id+'\')"><span>'+esc(p.name)+'</span><small>'+p.bets.length+' apostas</small></button>'});
-  return h+'<div class="card"><label>Novo perfil<input id="np" placeholder="Nome do perfil"></label><button class="pri" onclick="addProfile()">Criar perfil</button></div>'+backupCard();
-}
-function addProfile(){var n=$("np").value.trim();if(!n)return;var id="p"+Date.now();S.profiles.push({id:id,name:n,bets:[],bank:{initial:null,transactions:[]}});S.cur=id;save();TAB="dash";app()}
-function openProfile(id){S.cur=id;save();TAB="dash";SEL=null;app()}
-function goHome(){S.cur=null;save();app()}
-var ANALYSIS_MODE="summary",ANALYSIS_RANGE="all",GRAPH_SECTION="time";
-function setT(t){if(t!=="add"&&EDIT)resetForm();TAB=t;renderNav();renderView();window.scrollTo(0,0)}
-function startAdd(){resetForm();TAB="add";renderNav();renderView();window.scrollTo(0,0)}
-function openBank(){TAB="bank";renderNav();renderView();window.scrollTo(0,0)}
-function analysisMode(v){ANALYSIS_MODE=v;analysisView()}
-function analysisRange(v){ANALYSIS_RANGE=v;GRAPH_RANGE=v;analysisView()}
-function analysisHeader(){
-  var ranges=[["7","7 dias"],["30","30 dias"],["90","90 dias"],["365","365 dias"],["all","Tudo"]];
-  return '<div class="page-heading"><div><h2>Análise</h2><p>Resultados e padrões das tuas apostas</p></div></div>'+
-    '<div class="analysis-switch"><button class="'+(ANALYSIS_MODE==="summary"?'on':'')+'" onclick="analysisMode(&#39;summary&#39;)">Resumo</button><button class="'+(ANALYSIS_MODE==="graphs"?'on':'')+'" onclick="analysisMode(&#39;graphs&#39;)">Gráficos</button></div>'+
-    '<div class="compact-filter"><label>Período <select aria-label="Período da análise" onchange="analysisRange(this.value)">'+ranges.map(function(x){return '<option value="'+x[0]+'"'+(ANALYSIS_RANGE===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div>';
-}
-function analysisView(){if(ANALYSIS_MODE==="graphs")graphsView();else statsView()}
-function renderNav(){
-  var t=[["dash","Início"],["reg","Apostas"],["st","Análise"]];
-  $("nav").innerHTML=t.map(function(x){var active=TAB===x[0]||(x[0]==="reg"&&TAB==="add")||(x[0]==="dash"&&TAB==="bank");return '<button type="button" aria-current="'+(active?'page':'false')+'" class="'+(active?"on":"")+'" onclick="setT(&#39;'+x[0]+'&#39;)">'+x[1]+'</button>'}).join("");
-}
-function renderView(){
-  if(TAB==="reg"){
-    var c=P().bets,open=c.filter(function(b){return b.status==='open'}).length;
-    $("view").innerHTML='<div class="page-heading"><div><h2>Apostas</h2><p>'+c.length+' registadas · '+open+' em aberto</p></div><button class="action-btn" onclick="startAdd()">+ Nova aposta</button></div>'+
-    '<details class="fold"><summary>Calendário de apostas</summary><div id="cal"></div></details>'+
-    '<details class="fold"><summary>Filtrar apostas</summary><div class="filters" style="margin-top:10px">'+
-    '<input placeholder="Equipa" value="'+esc(F.team)+'" oninput="F.team=this.value;refresh()">'+
-    '<select onchange="F.market=this.value;refresh()"><option value="">Todos os mercados</option>'+markets().map(function(m){return '<option'+(F.market===m?" selected":"")+'>'+esc(m)+'</option>'}).join("")+'</select>'+
-    '<input type="number" inputmode="decimal" placeholder="Odd mín." value="'+esc(F.min)+'" oninput="F.min=this.value;refresh()">'+
-    '<input type="number" inputmode="decimal" placeholder="Odd máx." value="'+esc(F.max)+'" oninput="F.max=this.value;refresh()">'+
-    '<select style="grid-column:1/3" onchange="F.sport=this.value;refresh()"><option value="">Todos os desportos</option>'+sports().map(function(sp){return '<option'+(F.sport===sp?" selected":"")+'>'+esc(sp)+'</option>'}).join("")+'</select>'+
-    '<select style="grid-column:1/3" onchange="F.res=this.value;refresh()">'+[["","Todos os resultados"],["open","Em aberto"],["won","Ganhas"],["lost","Perdidas"],["void","Anuladas"],["partial","Parciais"],["cashout","Cash out"]].map(function(r){return '<option value="'+r[0]+'"'+(F.res===r[0]?" selected":"")+'>'+r[1]+'</option>'}).join("")+'</select>'+
-    '</div></details><h3 id="lt"></h3><div id="list"></div>';
-    refresh();
-  }else if(TAB==="add")addView();
-  else if(TAB==="st")analysisView();
-  else if(TAB==="dash")dashboardView();
-  else if(TAB==="bank")bankView();
+function cats(){
+  var m={};S.sessions.forEach(function(s){var k=label(s),o=m[k]||(m[k]={p:0,n:0,w:0,i:0}),r=s.out-s.inn;o.p+=r;o.n++;o.i+=s.inn;if(r>0)o.w++});
+  var ks=Object.keys(m).sort(function(a,b){return m[b].p-m[a].p});
+  if(!ks.length){$('cats').innerHTML='<div class="empty">Sem sessões ainda.</div>';return}
+  var mx=Math.max.apply(null,ks.map(function(k){return Math.abs(m[k].p)}))||1;
+  $('cats').innerHTML=ks.map(function(k){var o=m[k],w=Math.max(4,Math.abs(o.p)/mx*100),roi=o.i?o.p/o.i*100:0;
+    return '<div class="cat"><div class="r"><span>'+esc(k)+'</span><span class="'+cls(o.p)+'">'+eur(o.p,1)+'</span></div><div class="t"><i style="width:'+w+'%;background:var(--'+(o.p>=0?'win':'loss')+')"></i></div><small>'+o.n+(o.n===1?' sessão':' sessões')+' · '+o.w+' com lucro · ROI '+roi.toFixed(0)+'%</small></div>'}).join('');
 }
 
-function refresh(){renderCal();renderList()}
-function vis(){
-  var t=F.team.trim().toLowerCase();
-  return P().bets.filter(function(b){
-    if(F.res&&b.status!==F.res)return false;
-    if(F.sport&&!b.legs.some(function(l){return(l.sport||"Futebol")===F.sport}))return false;
-    if(F.min&&b.odd<+F.min)return false;if(F.max&&b.odd>+F.max)return false;
-    if(F.market&&!b.legs.some(function(l){return l.market===F.market}))return false;
-    if(t&&!b.legs.some(function(l){return l.team.toLowerCase().indexOf(t)>=0}))return false;
-    return true;
-  });
-}
-function avg(a){return a.length?o2(a.reduce(function(s,b){return s+b.odd},0)/a.length):"—"}
-function renderWL(){
-  var c=vis().filter(function(b){return closed(b)&&b.status!=="void"}).sort(function(a,b){return bdate(a).localeCompare(bdate(b))||a.id.localeCompare(b.id)});
-  var w=c.filter(function(b){return profit(b)>0}).length,l=c.length-w;
-  if(!c.length){$("wl").innerHTML='<div class="card"><b>Ganhas vs. perdidas</b><p class="mut" style="margin:6px 0 0">Ainda sem apostas concluídas.</p></div>';return}
-  $("wl").innerHTML='<div class="card"><div class="bar" style="border:0;padding:0 0 8px"><b>Ganhas vs. perdidas</b><span>Odd média <b class="or">'+avg(vis())+'</b></span></div><div class="wlb"><i class="d-won" style="width:'+(w/c.length*100)+'%"></i><i class="d-lost" style="flex:1"></i></div><div class="bar" style="border:0"><span class="pos"><b>'+w+'</b> com lucro</span><span>'+Math.round(w/c.length*100)+'% de acerto</span><span class="neg"><b>'+l+'</b> sem lucro</span></div><div>'+c.slice(-12).map(function(b){return '<i class="sq d-'+b.status+'"></i>'}).join("")+'</div><span class="mut">Últimos resultados (o mais recente à direita)</span></div>';
-}
-function shiftM(n){CM.m+=n;if(CM.m<0){CM.m=11;CM.y--}if(CM.m>11){CM.m=0;CM.y++}SEL=null;refresh()}
-function selDay(i){SEL=SEL===i?null:i;refresh()}
-function renderCal(){
-  var by={};vis().forEach(function(b){var k=bdate(b);(by[k]=by[k]||[]).push(b)});
-  var off=(new Date(CM.y,CM.m,1).getDay()+6)%7,n=new Date(CM.y,CM.m+1,0).getDate(),td=today();
-  var h='<div class="card calh"><button onclick="shiftM(-1)">‹</button><b>'+MES[CM.m]+' '+CM.y+'</b><button onclick="shiftM(1)">›</button></div><div class="cal">';
-  ["S","T","Q","Q","S","S","D"].forEach(function(x){h+='<div class="wd">'+x+'</div>'});
-  for(var i=0;i<off;i++)h+='<div class="cd e"></div>';
-  for(var d=1;d<=n;d++){
-    var k=CM.y+"-"+pad(CM.m+1)+"-"+pad(d),a=by[k]||[],pr=0,c=0;
-    a.forEach(function(b){if(closed(b)){pr+=profit(b);c++}});
-    h+='<div class="cd'+(k===td?" td":"")+(k===SEL?" on":"")+'" onclick="selDay(\''+k+'\')"><b>'+d+'</b><div>'+a.slice(0,4).map(function(b){return '<i class="dot d-'+b.status+'"></i>'}).join("")+'</div>'+(c?'<small class="'+(pr>=0?"pos":"neg")+'">'+(pr>0?"+":"")+Math.round(pr)+'€</small>':"")+'</div>';
-  }
-  $("cal").innerHTML=h+'</div>';
-}
-function renderList(){
-  var bs=vis().sort(function(a,b){var x=bdate(b).localeCompare(bdate(a));return x||b.id.localeCompare(a.id)});
-  if(SEL){bs=bs.filter(function(b){return bdate(b)===SEL});$("lt").textContent="Apostas de "+fdate(SEL)}
-  else{bs=bs.slice(0,10);$("lt").textContent="Últimas apostas"}
-  $("list").innerHTML=bs.length?bs.map(betCard).join(""):'<p class="mut" style="text-align:center;margin:20px 0">Sem apostas aqui.</p>';
-}
-function betCard(b){
-  var lab={open:"Em aberto",won:"Ganha",lost:"Perdida",void:"Anulada",partial:"Parcial",cashout:"Cash out"}[b.status]||"Concluída",pr=profit(b);
-  var ln=b.legs.map(function(l,i){var outcome={won:"Ganha",lost:"Perdida",void:"Anulada",halfwon:"Meia ganha",halflost:"Meia perdida",open:"Pendente"}[l.result||"open"];
-    return '<div class="ln"><span>'+esc(l.team)+(l.sport&&l.sport!=="Futebol"?' <span class="tag t-void">'+esc(l.sport)+'</span>':"")+(l.market?' <span class="mut">· '+esc(l.market)+'</span>':"")+(b.legs.length>1&&l.result&&l.result!=="open"?' <small>('+outcome+')</small>':"")+'</span><b>'+o2(+l.odd)+'</b></div>'}).join('');
-  var res=b.status==="open"?"Retorno possível "+eur(stk(b)*b.odd):'<b class="'+pctClass(pr)+'">'+(pr>0?'+':'')+eur(pr)+'</b> <small class="mut">· Retorno '+eur(stk(b)+pr)+'</small>';
-  var q=function(s){return 'setStatus(\''+b.id+'\',\''+s+'\')'};
-  var acts=b.status==="open"?'<button class="w" onclick="'+q("won")+'">Ganha</button><button class="l" onclick="'+q("lost")+'">Perdida</button><button onclick="'+q("void")+'">Anulada</button>':'<button onclick="'+q("open")+'">Reabrir</button>';
-  acts+='<button onclick="'+q('cashout')+'">Cash out</button><button onclick="'+q('partial')+'">Parcial</button>';
-  acts+='<button onclick="editBet(\''+b.id+'\')">Editar</button><button onclick="delBet(\''+b.id+'\')">✕</button>';
-  var detail=b.legs.length>1?'<details class="card" style="border-left-color:#9aa0a6"><summary>Resultados individuais ('+b.legs.filter(function(l){return l.result&&l.result!=="open"}).length+'/'+b.legs.length+')</summary>'+b.legs.map(function(l,i){return '<div class="legstatus"><b>'+esc(l.team||'Seleção '+(i+1))+'</b><div class="row"><label>Resultado<select id="lr_'+b.id+'_'+i+'">'+[["open","Pendente"],["won","Ganha"],["lost","Perdida"],["void","Anulada"],["halfwon","Meia ganha"],["halflost","Meia perdida"]].map(function(x){return '<option value="'+x[0]+'"'+((l.result||"open")===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div></div>'}).join('')+'<button class="ghost" onclick="markAllLegsWon(\''+b.id+'\')">✓ Todas acertaram</button><button class="pri" onclick="saveLegResults(\''+b.id+'\')">Guardar resultados das seleções</button><p class="metric-note">Quando todas estiverem decididas, a aposta é liquidada automaticamente. A odd de bónus pode variar conforme as regras da casa.</p></details>':"";
-  return '<div class="card"><div class="bar" style="border:0;padding:0"><span class="mut">'+fdate(bdate(b))+' · '+(b.legs.length>1?"Múltipla":"Simples")+'</span><span class="tag t-'+b.status+'">'+lab+'</span></div>'+ln
-    +'<div class="final"><span>'+eur(stk(b))+(b.bonus?' · bónus '+b.bonus+'%':"")+' · Odd <b class="or">'+o2(+b.odd)+'</b></span></div><div>'+res+'</div><div class="acts">'+acts+'</div></div>'+detail;
-}
-function setStatus(id,s){
-  var b=P().bets.find(function(x){return x.id===id});if(!b)return;
-  if(s==="cashout"||s==="partial"){
-    var val=prompt("Indica o valor total devolvido/recebido (€), incluindo o valor apostado quando aplicável:",b.payout!==undefined?String(b.payout):"");
-    if(val===null)return;
-    var v=Number(val.replace(',','.'));
-    if(!val.trim()||!Number.isFinite(v)||v<0)return alert("Indica um retorno válido, igual ou superior a zero.");
-    b.payout=money(v);
-  }else{delete b.payout}
-  b.status=s;
-  if(s!=="open")b.settledDate=today();else delete b.settledDate;
-  save();renderView();
-}
-function markAllLegsWon(id){
-  var b=P().bets.find(function(x){return x.id===id});
-  if(!b||b.legs.length<2)return;
-  b.legs.forEach(function(l,i){
-    var sel=$("lr_"+b.id+"_"+i);
-    if(sel)sel.value="won";
-  });
-}
-function saveLegResults(id){
-  var b=P().bets.find(function(x){return x.id===id});if(!b||b.legs.length<2)return;
-  b.legs.forEach(function(l,i){l.result=$("lr_"+b.id+"_"+i).value});
-  delete b.payout;
-  var r=b.legs.map(function(l){return l.result||"open"});
-  if(r.indexOf("lost")>=0){b.status="lost";b.payout=0;}
-  else if(r.indexOf("open")>=0){b.status="open";delete b.settledDate;}
-  else{
-    var factor=b.legs.reduce(function(a,l){return a*(l.result==="won"?+l.odd:l.result==="void"?1:l.result==="halfwon"?(1+(+l.odd))/2:l.result==="halflost"?0.5:1)},1);
-    var boosted=1+(factor-1)*(1+(+b.bonus||0)/100);
-    b.payout=money((+b.stake)*(factor>1?boosted:factor));
-    b.status=r.every(function(x){return x==="void"})?"void":b.payout>(+b.stake)?"won":b.payout===0?"lost":"partial";
-  }
-  if(b.status!=="open")b.settledDate=today();
-  save();renderView();
-}
-function delBet(id){if(!confirm("Apagar esta aposta?"))return;var p=P();p.bets=p.bets.filter(function(b){return b.id!==id});save();renderView()}
-
-/* ---- Adicionar ---- */
-function addView(){
-  var h='<div class="page-heading"><div><h2>'+(EDIT?'Editar aposta':'Nova aposta')+'</h2><p>Regista uma aposta simples ou múltipla</p></div><button class="subtle-btn" onclick="cancelEdit()">← Voltar</button></div>'+(EDIT?'<div class="vmbn">A editar aposta · <a href="#" onclick="cancelEdit();return false" style="color:inherit">Cancelar</a></div>':'')+'<div class="tabs"'+(EDIT?' style="display:none"':'')+'><button class="'+(TYPE==="s"?"on":"")+'" onclick="setType(\'s\')">Simples</button><button class="'+(TYPE==="m"?"on":"")+'" onclick="setType(\'m\')">Múltipla</button></div><div class="card">';
-  if(TYPE==="s"){
-    h+='<b>Aposta simples</b><div class="mut" style="margin-top:8px;font-size:13px">Desporto</div><div id="sp_s">'+sportSel(fm.sport,"spS(this.value)","spT(this.value)")+'</div>'+simpleTeams()+'<div class="row"><label>Mercado<input id="s_mkt" list="mk" placeholder="Ex.: Vitória" value="'+esc(sf.m)+'"></label><label style="max-width:110px">Odd<input id="s_odd" type="number" inputmode="decimal" step="0.01" oninput="calc()" value="'+esc(sf.o)+'"></label></div>';
-  }else{
-    h+='<b>Aposta múltipla</b>'+dblBox()+'<p class="mut" style="margin:2px 0 8px">Adiciona as odds simples; a odd total é calculada.</p><div id="legs"></div><button class="ghost" onclick="addLeg()">+ Adicionar seleção</button>';
-  }
-  h+='<div class="row"><label>Valor (€)<input id="stake" type="number" inputmode="decimal" step="0.01" value="'+esc(fm.stake)+'" oninput="fm.stake=this.value;calc()"></label><label>Bónus %<input id="bonus" type="number" inputmode="decimal" step="0.1" placeholder="0" value="'+esc(fm.bonus)+'" oninput="fm.bonus=this.value;calc()"></label></div>'
-  +'<label>Data<input id="dt" type="date" value="'+fm.d+'" onchange="fm.d=this.value"></label>'
-  +'<div class="final"><span>Odd final <b class="or" id="fin">—</b></span><span>Retorno <b id="ret">—</b></span></div><button class="pri" onclick="saveBet()">'+(EDIT?"Guardar alterações":"Guardar aposta")+'</button></div>'+dl();
-  $("view").innerHTML=h;
-  if(TYPE==="m")renderLegs();
-  calc();
-}
-function dblBox(){return '<label class="chk"><input type="checkbox"'+(fm.dbl?" checked":"")+' onchange="setDbl(this.checked)"> Duplas (2 jogadores por lado)</label>'}
-function simpleTeams(){
-  var h=dblBox()+'<div class="mut" style="margin-top:8px;font-size:13px">Jogo</div>';
-  var ip=function(id,ph,v){return '<input id="'+id+'" list="tm" placeholder="'+ph+'" value="'+esc(v||"")+'">'};
-  if(fm.dbl){var a=String(sf.t1||"").split(" / "),b=String(sf.t2||"").split(" / ");
-    return h+'<div class="vs">'+ip("s_a1","Jogador 1",a[0])+'<span>/</span>'+ip("s_a2","Jogador 2",a[1])+'</div><div class="mut" style="text-align:center;margin:4px 0">vs</div><div class="vs">'+ip("s_b1","Jogador 1",b[0])+'<span>/</span>'+ip("s_b2","Jogador 2",b[1])+'</div>'}
-  return h+'<div class="vs">'+ip("s_t1","Equipa 1",sf.t1)+'<span>vs</span>'+ip("s_t2","Equipa 2",sf.t2)+'</div>';
-}
-function legTeams(l,i){
-  var ip=function(k,idx,ph,v){return '<input list="tm" placeholder="'+ph+'" value="'+esc(v||"")+'" oninput="'+(fm.dbl?"pairSet("+i+",'"+k+"',"+idx+",this.value)":"setLeg("+i+",'"+k+"',this.value)")+'">'};
-  if(fm.dbl){var a=String(l.t1||"").split(" / "),b=String(l.t2||"").split(" / ");
-    return '<div class="vs">'+ip("t1",0,"Jogador 1",a[0])+'<span>/</span>'+ip("t1",1,"Jogador 2",a[1])+'</div><div class="mut" style="text-align:center;margin:4px 0">vs</div><div class="vs">'+ip("t2",0,"Jogador 1",b[0])+'<span>/</span>'+ip("t2",1,"Jogador 2",b[1])+'</div>'}
-  return '<div class="vs">'+ip("t1",0,"Equipa 1",l.t1)+'<span>vs</span>'+ip("t2",0,"Equipa 2",l.t2)+'</div>';
-}
-function pairSet(i,k,idx,v){var p=String(legs[i][k]||"").split(" / ");while(p.length<2)p.push("");p[idx]=v;legs[i][k]=p.join(" / ");calc()}
-function sideVal(a,b,c){var g=function(i){return($(i)&&$(i).value||"").trim()};return fm.dbl?[g(b),g(c)].filter(Boolean).join(" / "):g(a)}
-function setDbl(v){
-  var g=function(i){return $(i)?$(i).value:""};
-  if(TYPE==="s"){
-    if(fm.dbl){sf.t1=[g("s_a1"),g("s_a2")].filter(Boolean).join(" / ");sf.t2=[g("s_b1"),g("s_b2")].filter(Boolean).join(" / ")}else{sf.t1=g("s_t1");sf.t2=g("s_t2")}
-    sf.m=g("s_mkt");sf.o=g("s_odd");
-  }
-  fm.dbl=!!v;
-  if(!v){if(TYPE==="s"){sf.t1=String(sf.t1).split(" / ")[0];sf.t2=String(sf.t2).split(" / ")[0]}else{legs.forEach(function(l){l.t1=String(l.t1).split(" / ")[0];l.t2=String(l.t2).split(" / ")[0]})}}
-  addView();
-}
-function resetForm(){EDIT=null;newLegs();fm={stake:"",bonus:"",d:today(),sport:"Futebol"};sf={t1:"",t2:"",m:"",o:""}}
-function cancelEdit(){resetForm();TAB="reg";renderNav();renderView()}
-function editBet(id){var b=P().bets.filter(function(x){return x.id===id})[0];if(!b)return;EDIT=id;TYPE=b.legs.length>1?"m":"s";fm={stake:String(b.stake),bonus:b.bonus?String(b.bonus):"",d:bdate(b),sport:b.legs[0].sport||"Futebol"};if(TYPE==="s"){var l=b.legs[0];sf={t1:l.t1||"",t2:l.t2||"",m:l.market||"",o:String(l.odd)}}else{legs=b.legs.map(function(l){return{t1:l.t1||"",t2:l.t2||"",market:l.market||"",odd:String(l.odd),sport:l.sport||"Futebol"}})}fm.dbl=b.legs.some(function(l){return String(l.t1||"").indexOf("/")>=0||String(l.t2||"").indexOf("/")>=0});TAB="add";window.scrollTo(0,0);renderNav();renderView()}
-function setType(t){TYPE=t;addView()}
-function renderLegs(){
-  $("legs").innerHTML=legs.map(function(l,i){
-    return '<div class="leg"><div class="mut" style="font-size:12px">Seleção '+(i+1)+'</div>'+sportSel(l.sport,"spL("+i+",this.value)","setLeg("+i+",'sport',this.value)")+''+legTeams(l,i)+'<div class="row"><input list="mk" placeholder="Mercado" value="'+esc(l.market)+'" oninput="setLeg('+i+',\'market\',this.value)"><input type="number" inputmode="decimal" step="0.01" placeholder="Odd" value="'+esc(l.odd)+'" oninput="setLeg('+i+',\'odd\',this.value)" style="max-width:100px">'+(legs.length>2?'<button class="x" onclick="rmLeg('+i+')">✕</button>':'')+'</div></div>';
-  }).join("");
-}
-function setLeg(i,k,v){legs[i][k]=v;calc()}
-function addLeg(){legs.push({t1:"",t2:"",market:"",odd:"",sport:"Futebol"});renderLegs()}
-function rmLeg(i){legs.splice(i,1);renderLegs();calc()}
-function baseOdd(){
-  if(TYPE==="s")return +$("s_odd").value||0;
-  var v=legs.filter(function(l){return +l.odd>1});
-  return v.length?v.reduce(function(a,l){return a*(+l.odd)},1):0;
-}
-function withBonus(o){return 1+(o-1)*(1+(+fm.bonus||0)/100)}
-function calc(){
-  var o=baseOdd(),s=+fm.stake;
-  if(!(o>1)){$("fin").textContent="—";$("ret").textContent="—";return}
-  var f=withBonus(o);
-  $("fin").textContent=o2(f);$("ret").textContent=s>0?eur(s*f):"—";
-}
-function saveBet(){
-  var s=+fm.stake,b=+fm.bonus||0,ls,o;
-  if(!(s>0)&&Number.isFinite(s))return alert("Indica o valor apostado.");
-  if(!Number.isFinite(s)||s<=0)return alert("Indica um valor válido.");
-  if(!Number.isFinite(b)||b<0)return alert("O bónus não pode ser negativo.");
-  if(TYPE==="s"){
-    o=+$("s_odd").value;if(!(o>1))return alert("A odd tem de ser superior a 1.");
-    ls=[mkLeg(sideVal("s_t1","s_a1","s_a2"),sideVal("s_t2","s_b1","s_b2"),$("s_mkt").value,o,fm.sport)];
-  }else{
-    if(legs.some(function(l){return !(+l.odd>1)}))return alert("Preenche uma odd superior a 1 em cada seleção.");
-    ls=legs.map(function(l){return mkLeg(l.t1,l.t2,l.market,+l.odd,l.sport)});
-    o=ls.reduce(function(a,l){return a*l.odd},1);
-  }
-  var d=fm.d||today();ls.forEach(function(l){addSaved("sports",l.sport);addSaved("teams",l.t1);addSaved("teams",l.t2);addSaved("markets",l.market)});
-  var nb={stake:s,bonus:b,legs:ls,odd:withBonus(o),d:d};if(EDIT){P().bets.forEach(function(x){if(x.id===EDIT){
-  var prev=x.legs||[],wasPayout=x.payout,wasStatus=x.status,previousStake=x.stake,previousOdd=x.odd;
-  var changed=prev.length!==nb.legs.length||prev.some(function(l,i){var n=nb.legs[i];return !n||l.t1!==n.t1||l.t2!==n.t2||l.market!==n.market||l.sport!==n.sport||+l.odd!==+n.odd});
-  var detailed=prev.some(function(l){return l.result&&l.result!="open"});
-  if(!changed)nb.legs.forEach(function(l,i){if(prev[i].result)l.result=prev[i].result});
-  for(var k in nb)x[k]=nb[k];
-  if(changed&&detailed){x.status="open";delete x.payout;delete x.settledDate;}
-  else if(wasStatus==="partial"||wasStatus==="cashout")x.payout=wasPayout;
-  else if(wasPayout!==undefined&&wasStatus==="won"&&+previousStake===+s&&+previousOdd===+nb.odd)x.payout=wasPayout;
-  else delete x.payout;
-}});EDIT=null}else{nb.id="b"+Date.now();nb.status="open";P().bets.push(nb)}sf={t1:"",t2:"",m:"",o:""};
-  save();newLegs();fm={stake:"",bonus:"",d:today(),sport:"Futebol"};
-  CM={y:+d.slice(0,4),m:+d.slice(5,7)-1};SEL=null;TAB="reg";renderNav();renderView();
+function list(){
+  var ss=sorted().reverse();
+  if(!ss.length){$('list').innerHTML='<div class="empty">Toca em “+ Sessão” para registar a primeira.</div>';return}
+  $('list').innerHTML=ss.map(function(s){var r=s.out-s.inn;
+    return '<button class="it" data-id="'+s.id+'"><span class="ic">'+(s.kind==='cash'?'C':'T')+'</span><span class="m"><div>'+esc(label(s))+'</div><small>'+dt(s.date)+' · '+eur(s.inn)+' → '+eur(s.out)+(s.dur?' · '+fd(s.dur):'')+(s.note?' · '+esc(s.note):'')+'</small></span><b class="'+cls(r)+'">'+eur(r,1)+'</b></button>'}).join('');
 }
 
-/* ---- Estatísticas ---- */
-function agg(a){
-  var settled=a.filter(closed),c=settled.filter(function(b){return b.status!=="void"}),w=c.filter(function(b){return profit(b)>0}).length;
-  return {n:c.length,w:w,l:c.length-w,voids:settled.length-c.length,pr:settled.reduce(function(s,b){return s+profit(b)},0),st:c.reduce(function(s,b){return s+stk(b)},0)};
+function top(){
+  var p=0,w=0,inv=0;S.sessions.forEach(function(s){var r=s.out-s.inn;p+=r;inv+=s.inn;if(r>0)w++});
+  var b=S.start+p,n=S.sessions.length;
+  $('bank').textContent=eur(b);
+  $('pl').className='pill '+(n?cls(p):'');$('pl').textContent=n?eur(p,1)+' no total':'Sem sessões';
+  $('tiles').innerHTML=n?[['Sessões',n],['Com lucro',Math.round(w/n*100)+'%'],['ROI',(inv?Math.round(p/inv*100):0)+'%']].map(function(t){return '<div class="tile"><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'}).join(''):'';
 }
-function rate(a){return a.n?Math.round(a.w/a.n*100)+"%":"—"}
-function statSwitch(v){
-  var el=$("stat-categories");if(!el)return;
-  Array.prototype.forEach.call(el.querySelectorAll('[data-stat-group]'),function(box){box.hidden=box.getAttribute('data-stat-group')!==v});
+var calM=null,MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function p2(n){return('0'+n).slice(-2)}
+function sg(n){return(n<0?'−':n>0?'+':'')+f2(n)}
+function cal(){
+  if(!calM){var t=new Date();calM={y:t.getFullYear(),m:t.getMonth()}}
+  var y=calM.y,m=calM.m,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pre=y+'-'+p2(m+1)+'-',by={},tot=0,n=0,dw=0,dl=0;
+  S.sessions.forEach(function(s){if(s.date.indexOf(pre)===0){var d=+s.date.slice(8);(by[d]=by[d]||[]).push(s);tot+=s.out-s.inn;n++}});
+  Object.keys(by).forEach(function(d){var r=by[d].reduce(function(a,s){return a+s.out-s.inn},0);if(r>0)dw++;else if(r<0)dl++});
+  var td=today(),h='<div class="cal-h"><button data-nav="-1" aria-label="Mês anterior">‹</button><b>'+MN[m]+' '+y+'</b><button data-nav="1" aria-label="Mês seguinte">›</button></div>';
+  h+='<div class="cal-s"><div>Lucro do mês<b class="'+cls(tot)+'">'+eur(tot,1)+'</b></div><div>Sessões<b>'+n+'</b></div><div>Dias +/−<b><span class="win">'+dw+'</span> / <span class="loss">'+dl+'</span></b></div></div>';
+  h+='<div class="cg">'+['S','T','Q','Q','S','S','D','Sem.'].map(function(x){return'<div class="ch">'+x+'</div>'}).join('');
+  for(var w=0;w<Math.ceil((off+dim)/7);w++){var wt=0,wn=0;
+    for(var c=0;c<7;c++){var d=w*7+c-off+1;
+      if(d<1||d>dim){h+='<div class="cd e"></div>';continue}
+      var ds=pre+p2(d),L=by[d]||[],r=L.reduce(function(a,s){return a+s.out-s.inn},0);wt+=r;wn+=L.length;
+      h+='<div class="cd'+(L.length?(r>0?' w':r<0?' l':''):'')+(ds===td?' t':'')+'" data-d="'+ds+'"><span class="dn">'+d+'</span>'+L.map(function(s){var q=s.out-s.inn;return'<span class="cs '+cls(q)+'" data-id="'+s.id+'">'+sg(q)+'</span>'}).join('')+'</div>'}
+    h+='<div class="cw '+cls(wt)+'">'+(wn?sg(wt):'')+'</div>'}
+  $('cal').innerHTML=h+'</div>';
 }
-function compactRows(rows,limit){
-  if(!rows.length)return '<p class="small-empty">Sem dados suficientes.</p>';
-  var items=(limit?rows.slice(0,limit):rows);
-  return '<div class="compact-rows">'+items.map(function(x){var a=x[1];return '<div class="compact-stat-row"><div class="cr-name">'+esc(x[0])+' <small>'+a.n+' apostas</small></div><div class="cr-values"><b class="'+pctClass(a.pr)+'">'+(a.pr>0?'+':'')+eur(a.pr)+'</b><small>ROI '+formatPct(roi(a))+'</small></div></div>'}).join('')+'</div>';
-}
-function collapsibleStats(title,body,open){return '<details class="fold stats-fold"'+(open?' open':'')+'><summary>'+title+'</summary><div class="fold-content">'+body+'</div></details>'}
-function marketLegResult(b,l){
-  if(l.result&&l.result!=="open")return l.result;
-  if(b.legs.length===1)return b.status;
-  if(b.status==="won")return "won";
-  if(b.status==="void")return "void";
-  return "open";
-}
-function marketFrequency(bets){
-  var groups={};
-  bets.forEach(function(b){
-    (b.legs||[]).forEach(function(l){
-      var raw=String(l.market||"").trim()||"Sem mercado",key=nrm(raw);
-      if(!groups[key])groups[key]={label:raw,count:0,won:0,lost:0,entries:[]};
-      var g=groups[key],res=marketLegResult(b,l);
-      g.count++;
-      if(res==="won"||res==="halfwon")g.won++;
-      if(res==="lost"||res==="halflost")g.lost++;
-      g.entries.push({bet:b,leg:l,result:res});
-    });
-  });
-  return Object.keys(groups).map(function(k){return groups[k]})
-    .sort(function(a,b){return b.count-a.count||a.label.localeCompare(b.label,"pt")});
-}
-function marketFrequencyHTML(bets){
-  var rows=marketFrequency(bets);
-  if(!rows.length)return '<p class="mut">Ainda não existem mercados registados.</p>';
-  var names={won:"Green",lost:"Red",open:"Pendente",void:"Anulada",halfwon:"Meia ganha",halflost:"Meia perdida"};
-  return '<div class="market-frequency-list">'+rows.map(function(r){
-    var detail=r.entries.slice().sort(function(a,b){return bdate(b.bet).localeCompare(bdate(a.bet))}).map(function(e){
-      var b=e.bet,l=e.leg,res=e.result,cls=res==="won"||res==="halfwon"?"market-green":res==="lost"||res==="halflost"?"market-red":"market-neutral";
-      return '<div class="market-match"><div><b>'+esc(l.team||disp(l)||"Jogo não indicado")+'</b><small>'+esc(fdate(bdate(b)))+' · '+esc(l.sport||"Futebol")+' · Odd '+o2(+l.odd||1)+(b.legs.length>1?' · Múltipla ('+b.legs.length+' seleções)':' · Simples')+'</small></div><span class="'+cls+'">'+esc(names[res]||"Pendente")+'</span></div>';
-    }).join('');
-    return '<details class="market-frequency-item"><summary><span class="market-frequency-title">'+esc(r.label)+'<small><span class="market-green">● '+r.won+'</span> <span class="market-red">● '+r.lost+'</span></small></span><span class="market-frequency-count">'+r.count+' × <span aria-hidden="true">⌄</span></span></summary><div class="market-frequency-matches">'+detail+'</div></details>';
-  }).join('')+'</div>';
-}
-function statsView(){
-  var all=P().bets,bs=all.filter(function(b){return inRange(b,ANALYSIS_RANGE)}),A=agg(bs),cl=sortedBets(bs.filter(closed)),open=bs.filter(function(b){return b.status==='open'}).length;
-  var h=analysisHeader()+'<div class="stats tight-stats">'+
-    statMetric('Lucro',eur(A.pr),pctClass(A.pr))+statMetric('ROI',formatPct(roi(A)),pctClass(A.pr))+
-    statMetric('Apostas com lucro',rate(A))+statMetric('Odd média',avg(bs))+'</div>'+
-    '<p class="fine-meta">'+(A.n+A.voids)+' concluídas · '+open+' em aberto · '+eur(A.st)+' apostados'+(S.view>0?' · Simulação':'')+'</p>';
-  var singles=bs.filter(function(b){return b.legs.length===1}),multis=bs.filter(function(b){return b.legs.length>1});
-  h+=collapsibleStats('Simples e múltiplas',compactRows([['Simples',agg(singles)],['Múltiplas',agg(multis)]]),true);
-  var bins=[['1,01–1,49',1,1.5],['1,50–1,99',1.5,2],['2,00–2,49',2,2.5],['2,50–2,99',2.5,3],['3,00+',3,Infinity]];
-  h+=collapsibleStats('Intervalos de odds',compactRows(bins.map(function(x){return [x[0],agg(bs.filter(function(b){return b.odd>=x[1]&&b.odd<x[2]}))]}).filter(function(x){return x[1].n}))+ '<p class="metric-note">Rentabilidade descritiva, não é uma previsão.</p>',true);
-  var comp=comparisonData(),c1=comp.first,c2=comp.second;
-  h+=collapsibleStats('Comparação de períodos',
-    '<label class="compact-select">Comparar <select onchange="compareSelect(this.value)">'+[["month","Este mês e anterior"],["30","30 dias e anteriores"],["100","100 apostas e anteriores"]].map(function(x){return '<option value="'+x[0]+'"'+(COMPARE_MODE===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'+
-    '<div class="compare-grid"><div><small>'+esc(comp.firstLabel)+'</small><b class="'+pctClass(c1.pr)+'">'+eur(c1.pr)+'</b><span>ROI '+formatPct(roi(c1))+' · '+(c1.n+c1.voids)+' apostas</span></div><div><small>'+esc(comp.secondLabel)+'</small><b class="'+pctClass(c2.pr)+'">'+eur(c2.pr)+'</b><span>ROI '+formatPct(roi(c2))+' · '+(c2.n+c2.voids)+' apostas</span></div></div>',false);
-  var bySport={},byMarket={},byTeam={},byDay={},byMonth={},bySize={};
-  var wdNames=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
-  bs.forEach(function(b){
-    var sp=b.legs.map(function(l){return l.sport||'Futebol'}),sport=sp.every(function(x){return x===sp[0]})?sp[0]:'Misto';
-    (bySport[sport]=bySport[sport]||[]).push(b);
-    var dt=bdate(b).split('-'),day=(new Date(+dt[0],+dt[1]-1,+dt[2]).getDay()+6)%7,month=bdate(b).slice(0,7);
-    (byDay[day]=byDay[day]||[]).push(b);(byMonth[month]=byMonth[month]||[]).push(b);
-    if(b.legs.length===1){var leg=b.legs[0],market=leg.market||'Sem mercado';(byMarket[market]=byMarket[market]||[]).push(b);
-      [leg.t1,leg.t2].forEach(function(t){if(t)(byTeam[t]=byTeam[t]||[]).push(b)})}
-    if(b.legs.length>1)(bySize[b.legs.length]=bySize[b.legs.length]||[]).push(b);
-  });
-  var rowsFrom=function(o){return Object.keys(o).map(function(k){return [k,agg(o[k])]}).filter(function(x){return x[1].n}).sort(function(a,b){return b[1].pr-a[1].pr})};
-  var groupOptions=[['sport','Desporto'],['market','Mercado'],['team','Equipa'],['weekday','Dia da semana'],['month','Mês']];
-  var groupData=[
-    ['sport',compactRows(rowsFrom(bySport))],
-    ['market',compactRows(rowsFrom(byMarket),12)],
-    ['team',compactRows(rowsFrom(byTeam),15)+'<p class="metric-note">Conta qualquer jogo com a equipa, não apenas apostas na sua vitória.</p>'],
-    ['weekday',compactRows(wdNames.map(function(x,i){return [x,agg(byDay[i]||[])]}).filter(function(x){return x[1].n}))],
-    ['month',compactRows(Object.keys(byMonth).sort().reverse().map(function(k){return [MES[+k.slice(5)-1]+' '+k.slice(0,4),agg(byMonth[k])]}))]
-  ];
-  h+=collapsibleStats('Tipos de apostas mais repetidos',marketFrequencyHTML(bs)+'<p class="metric-note">Toca num tipo para consultar os jogos. Os símbolos verdes e vermelhos contam os resultados individuais conhecidos; seleções pendentes ou sem resultado individual não entram nessas contagens.</p>',false);
-  h+=collapsibleStats('Equipas, mercados e datas',
-    '<label class="compact-select">Ver resultados por <select aria-label="Agrupar estatísticas" onchange="statSwitch(this.value)">'+groupOptions.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select></label>'+
-    '<div id="stat-categories">'+groupData.map(function(x,i){return '<div data-stat-group="'+x[0]+'"'+(i?' hidden':'')+'>'+x[1]+'</div>'}).join('')+'</div>',false);
-  var multiContent=compactRows(Object.keys(bySize).sort(function(a,b){return +a-+b}).map(function(k){return[k+' seleções',agg(bySize[k])]}));
-  var win=0,lose=0,sw=0,sl=0,profitSoFar=0,peak=0,draw=0;
-  cl.forEach(function(b){if(b.status==='void')return;if(profit(b)>0){sw++;sl=0}else{sl++;sw=0}win=Math.max(win,sw);lose=Math.max(lose,sl);profitSoFar+=profit(b);peak=Math.max(peak,profitSoFar);draw=Math.max(draw,peak-profitSoFar)});
-  var BE=be(bs);
-  h+=collapsibleStats('Múltiplas, séries e risco',
-    '<div class="mini-heading">Múltiplas por número de seleções</div>'+multiContent+
-    '<p class="metric-note">Os resultados por seleção estão no Registo de cada múltipla.</p>'+
-    '<div class="mini-heading">Séries e risco</div>'+
-    '<div class="compact-stat-row"><span>Maior série com lucro</span><b class="pos">'+win+'</b></div><div class="compact-stat-row"><span>Maior série sem lucro</span><b class="neg">'+lose+'</b></div><div class="compact-stat-row"><span>Maior quebra do lucro acumulado</span><b class="neg">'+eur(draw)+'</b></div>'+
-    (BE?'<div class="compact-stat-row"><span>Probabilidade implícita média</span><b>'+pc(BE.need)+'%</b></div><p class="metric-note">Média de 100 ÷ odd, não uma taxa mínima de sucesso exata quando odds e valores variam.</p>':''),false);
-  h+='<p class="fine-meta">Gráficos adicionais disponíveis em Análise → Gráficos.</p>';
-  $("view").innerHTML=h;
-}
+$('cal').addEventListener('click',function(e){
+  var nv=e.target.closest('[data-nav]');
+  if(nv){calM.m+=+nv.getAttribute('data-nav');if(calM.m<0){calM.m=11;calM.y--}if(calM.m>11){calM.m=0;calM.y++}cal();return}
+  var cs=e.target.closest('.cs');if(cs){openSheet(+cs.getAttribute('data-id'));return}
+  var cd=e.target.closest('.cd[data-d]');if(cd)openSheet(null,cd.getAttribute('data-d'));
+});
+function all(){top();chart();cal();cats();list()}
 
-function statRow(r){return '<div class="bar"><span>'+esc(r[0])+' <span class="mut">('+r[1].n+')</span></span><span>'+rate(r[1])+' · <b class="'+(r[1].pr>=0?"pos":"neg")+'">'+eur(r[1].pr)+'</b></span></div>'}
-function be(a){var c=a.filter(function(b){return closed(b)&&b.status!=="void"});if(!c.length)return null;var o=c.reduce(function(s,b){return s+b.odd},0)/c.length;var w=c.filter(function(b){return profit(b)>0}).length;return {n:c.length,o:o,need:c.reduce(function(s,b){return s+100/b.odd},0)/c.length,cur:w/c.length*100}}
-function unit(){if(S.view>0)return S.view;var c={},best=0,bu=0;P().bets.forEach(function(b){var k=b.stake;c[k]=(c[k]||0)+1;if(c[k]>best){best=c[k];bu=+k}});return bu}
-function pc(n){return n.toFixed(1).replace(".",",")}
-function beRow(t,r){if(!r)return '<div class="bar"><span>'+t+'</span><span class="mut">sem dados</span></div>';return '<div class="bar"><span>'+t+' <span class="mut">(odd média '+o2(r.o)+')</span></span><span>implícita <b>'+pc(r.need)+'%</b> · lucro em <b>'+pc(r.cur)+'%</b></span></div>'}
-var PROFIT_CHARTS={};
-function profitPoint(id,i){
- var data=PROFIT_CHARTS[id],root=$(id);if(!data||!root)return;
- var dot=root.querySelector('.profit-marker'),detail=root.querySelector('.profit-detail');
- dot.setAttribute('cx',data.x[i]);dot.setAttribute('cy',data.y[i]);
- detail.textContent=data.labels[i]+' · '+eur(data.values[i]);
+function setKind(k){kind=k;
+  [].forEach.call($('kind').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
+  $('cashF').style.display=k==='cash'?'':'none';
+  $('innL').textContent=k==='cash'?'Entrei com (€)':'Entrada (€)';
+  $('outL').textContent=k==='cash'?'Saí com (€)':'Prémio (€)'}
+function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function openSheet(id,dd){
+  editId=id;armed=false;$('del').textContent='Apagar sessão';$('del').className='del';$('msg').textContent='';
+  var s=id?S.sessions.filter(function(x){return x.id===id})[0]:null;
+  $('ttl').textContent=s?'Editar sessão':'Nova sessão';
+  setKind(s?s.kind:'cash');
+  var known=['0,01/0,02','0,02/0,05'],st=s&&s.kind==='cash'?s.stake:'0,01/0,02';
+  if(known.indexOf(st)<0){$('stake').value='outro';$('other').value=st;$('other').style.display=''}else{$('stake').value=st;$('other').value='';$('other').style.display='none'}
+  $('inn').value=s?String(s.inn).replace('.',','):'';$('out').value=s?String(s.out).replace('.',','):'';
+  $('date').value=s?s.date:(dd||today());$('note').value=s?s.note||'':'';$('dur').value=s&&s.dur?s.dur:0;updDur();
+  $('del').style.display=s?'':'none';$('ov').classList.add('on');
 }
-function chart(cl,base){
- if(!cl.length)return '<span class="mut">Ainda sem apostas concluídas.</span>';
- var values=[base||0],labels=['Início'],sum=base||0;
- cl.forEach(function(b){sum+=profit(b);values.push(sum);labels.push(fdate(bdate(b)))});
- var W=600,H=250,L=72,R=18,T=16,B=52,mn=Math.min.apply(null,values.concat([0])),mx=Math.max.apply(null,values.concat([0]));
- var extra=Math.max((mx-mn)*.12,1);mn-=extra;mx+=extra;
- var X=function(i){return L+i*(W-L-R)/(values.length-1)},Y=function(v){return H-B-(v-mn)*(H-T-B)/(mx-mn)};
- var grid='';for(var j=0;j<=4;j++){var v=mn+(mx-mn)*j/4,y=Y(v);grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#d7d2ca" stroke-dasharray="4 5"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#657185">'+esc(o2(v))+'</text>'}
- var path=values.map(function(v,i){return(i?'L':'M')+X(i)+' '+Y(v)}).join(' ');
- var id='profit_'+Math.random().toString(36).slice(2);
- PROFIT_CHARTS[id]={values:values,labels:labels,x:values.map(function(_,i){return X(i)}),y:values.map(Y)};
- var dots=values.map(function(v,i){return '<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="11" fill="transparent" tabindex="0" role="button" onclick="profitPoint(&quot;'+id+'&quot;,'+i+')" onfocus="profitPoint(&quot;'+id+'&quot;,'+i+')" onmouseenter="profitPoint(&quot;'+id+'&quot;,'+i+')"><title>'+esc(labels[i]+' · '+eur(v))+'</title></circle>'}).join('');
- var ticks=[0,Math.floor((values.length-1)/2),values.length-1].filter(function(x,i,a){return a.indexOf(x)===i}).map(function(i){return '<text x="'+X(i)+'" y="'+(H-32)+'" text-anchor="middle" font-size="11" fill="#657185">'+esc(labels[i])+'</text>'}).join('');
- return '<div class="profit-interactive" id="'+id+'"><svg viewBox="0 0 '+W+' '+H+'" aria-label="Eixo horizontal: data da aposta. Eixo vertical: lucro acumulado em euros." role="img">'+grid+
- '<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#657185"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#657185"/>'+
- '<path d="'+path+'" fill="none" stroke="#e59a22" stroke-width="3"/><circle class="profit-marker" cx="'+X(values.length-1)+'" cy="'+Y(values[values.length-1])+'" r="5" fill="#e59a22"/>'+dots+ticks+
- '<text x="'+W/2+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Data da aposta</text>'+
- '<text transform="translate(15 '+H/2+') rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Lucro acumulado (€)</text></svg>'+
- '<div class="profit-detail">Último registo: '+esc(labels[labels.length-1])+' · '+eur(values[values.length-1])+'</div><p class="mut">Toca nos pontos para consultar os valores.</p></div>';
-}
+function closeSheet(){$('ov').classList.remove('on')}
 
-/* === BetTracker Pro: banca, análise e comparação === */
-function statMetric(label,val,cls){return '<div class="st"><b class="'+(cls||'')+'">'+val+'</b><span>'+label+'</span></div>'}
-function dashSelect(v){DASH_RANGE=v;dashboardView()}
-function dateOffset(days){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-days);return iso(d)}
-function monthStart(d){return iso(new Date(d.getFullYear(),d.getMonth(),1))}
-function inRange(b,days){return days==="all"||bdate(b)>=dateOffset(+days-1)}
-function sortedBets(a){return a.slice().sort(function(x,y){return bdate(x).localeCompare(bdate(y))||String(x.id).localeCompare(String(y.id))})}
-function miniBars(rows){
-  if(!rows.length)return '<p class="mut">Sem dados no período.</p>';
-  var m=Math.max.apply(null,rows.map(function(r){return Math.abs(r[1])}).concat([1]));
-  return rows.map(function(r){var n=r[1],w=Math.max(1,Math.round(Math.abs(n)/m*100));return '<div style="margin:9px 0"><div class="bar" style="border:0;padding:2px 0"><span>'+esc(r[0])+'</span><b class="'+pctClass(n)+'">'+(n>0?'+':'')+eur(n)+'</b></div><div style="background:#e9e3dc;height:9px;border-radius:9px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:'+(n>=0?'#1f9d55':'#d93a3a')+'"></div></div></div>'}).join('');
-}
-var GREEN_MODE="month";
-function greenModeSet(v){GREEN_MODE=v;dashboardView()}
-var GREEN_MONTH={y:new Date().getFullYear(),m:new Date().getMonth()};
-function greenMonthMove(delta){GREEN_MONTH.m+=delta;if(GREEN_MONTH.m<0){GREEN_MONTH.m=11;GREEN_MONTH.y--}if(GREEN_MONTH.m>11){GREEN_MONTH.m=0;GREEN_MONTH.y++}dashboardView()}
-function greenOpenDay(day){CM={y:GREEN_MONTH.y,m:GREEN_MONTH.m};SEL=day;F={team:"",market:"",min:"",max:"",res:"",sport:""};setT("reg")}
-function greenWeeklyCalendar(){
- var y=GREEN_MONTH.y,m=GREEN_MONTH.m,start=new Date(y,m,1),last=new Date(y,m+1,0);
- start.setDate(start.getDate()-((start.getDay()+6)%7));
- var h='<div class="weekly-results">';
- while(start<=last){
-  var end=new Date(start);end.setDate(end.getDate()+6);
-  var from=iso(start),to=iso(end),total=0,n=0,w=0,l=0;
-  P().bets.forEach(function(b){var d=bdate(b);if(d<from||d>to||b.status==='open'||b.status==='void')return;
-   var v=realProfit(b);total+=v;n++;if(v>0)w++;else if(v<0)l++;
-  });
-  var cl=n?(total>0.005?'day-win':total< -0.005?'day-loss':'day-even'):'';
-  h+='<div class="week-result '+cl+'"><div><b>'+pad(start.getDate())+'/'+pad(start.getMonth()+1)+' – '+pad(end.getDate())+'/'+pad(end.getMonth()+1)+'</b><small>'+w+' greens · '+l+' reds</small></div><strong>'+(n?(total>0?'+':'')+eur(money(total)):'—')+'</strong></div>';
-  start.setDate(start.getDate()+7);
- }
- return h+'</div><p class="green-summary">Semanas de segunda a domingo. Inclui apostas concluídas, mesmo quando a semana atravessa dois meses.</p>';
-}
-function greenCalendar(){
- if(GREEN_MODE==='week')return '<section class="panel-section"><div class="card"><div class="green-cal-head"><h3>Greens por semana</h3><div><button onclick="greenMonthMove(-1)">‹</button> <b>'+MES[GREEN_MONTH.m]+' '+GREEN_MONTH.y+'</b> <button onclick="greenMonthMove(1)">›</button></div></div><div class="green-mode"><button onclick="greenModeSet(&quot;month&quot;)">Mês</button><button class="active" onclick="greenModeSet(&quot;week&quot;)">Semanas</button></div>'+greenWeeklyCalendar()+'</div></section>';
+function showSetup(on){$('setup').style.display=on?'':'none';if(on)$('start').value=(S.startSet||S.start)?String(S.start).replace('.',','):''}
+$('chg').addEventListener('click',function(){var on=$('setup').style.display==='none';showSetup(on);if(on)$('start').focus()});
+$('startSave').addEventListener('click',function(){var n=num($('start').value);if(n===null||n<0){$('startMsg').textContent='Escreve um valor válido (ex.: 20,00).';return}S.start=n;S.startSet=true;save();showSetup(false);all()});
+if(!S.startSet&&S.start===0&&!S.sessions.length)showSetup(true);
+function fd(m){return m>=60?Math.floor(m/60)+'h'+(m%60?p2(m%60):''):m+' min'}
+function updDur(){var v=+$('dur').value;$('durV').textContent=fd(v);$('dur').style.setProperty('--p',(v/120*100)+'%')}
+$('dur').addEventListener('input',updDur);
+$('fab').addEventListener('click',function(){openSheet(null)});
+var bkArm=false;
+function bkShow(m){bkArm=false;$('bk').style.display='block';$('bk').readOnly=m==='exp';$('bkGo').style.display=m==='imp'?'':'none';$('bkGo').textContent='Importar e substituir'}
+$('exp').addEventListener('click',function(){bkShow('exp');var t=JSON.stringify(S);$('bk').value=t;$('bk').select();$('bkMsg').textContent='Seleciona todo o texto acima, copia e guarda-o.';
+  try{navigator.clipboard.writeText(t).then(function(){$('bkMsg').textContent='Código copiado. No outro dispositivo, toca em Importar e cola-o.'},function(){})}catch(e){}});
+$('imp').addEventListener('click',function(){bkShow('imp');$('bk').value='';$('bk').placeholder='Cola aqui o código gerado no outro dispositivo';$('bk').focus();$('bkMsg').textContent='Isto substitui os dados deste dispositivo.'});
+$('bkGo').addEventListener('click',function(){
+  var d,ok=/^\d{4}-\d{2}-\d{2}$/;
+  try{d=JSON.parse($('bk').value.trim())}catch(e){d=null}
+  if(!d||!Array.isArray(d.sessions)){$('bkMsg').textContent='Código inválido. Confirma que copiaste tudo.';return}
+  var ss=d.sessions.map(function(s,k){return{id:+s.id||Date.now()+k,date:String(s.date||'').slice(0,10),kind:s.kind==='torneio'?'torneio':'cash',stake:String(s.stake||''),inn:+s.inn,out:+s.out,note:String(s.note||''),dur:+s.dur||0}}).filter(function(s){return ok.test(s.date)&&isFinite(s.inn)&&isFinite(s.out)});
+  if(S.sessions.length&&!bkArm){bkArm=true;this.textContent='Substituir '+S.sessions.length+(S.sessions.length===1?' sessão':' sessões')+' atuais? Toca outra vez';return}
+  S={start:+d.start||0,startSet:!!d.startSet||!!(+d.start),sessions:ss};save();all();
+  $('bk').style.display='none';this.style.display='none';$('bkMsg').textContent='Importado: '+ss.length+(ss.length===1?' sessão.':' sessões.');
+});
+$('cancel').addEventListener('click',closeSheet);
+$('ov').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+$('kind').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k)setKind(k)});
+$('stake').addEventListener('change',function(){$('other').style.display=this.value==='outro'?'':'none'});
+$('list').addEventListener('click',function(e){var b=e.target.closest('.it');if(b)openSheet(+b.getAttribute('data-id'))});
 
-  var y=GREEN_MONTH.y,m=GREEN_MONTH.m,first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate(),monthly={};
-  P().bets.forEach(function(b){var d=bdate(b);if(d.slice(0,7)!==y+'-'+pad(m+1))return;var rec=monthly[d]||(monthly[d]={profit:0,closed:0,open:0,wins:0,losses:0});if(b.status==='open'){rec.open++;return}if(b.status==='void')return;var v=realProfit(b);rec.profit+=v;rec.closed++;if(v>0)rec.wins++;else if(v<0)rec.losses++});
-  var win=0,loss=0,even=0,h='<section class="panel-section"><div class="card"><div class="green-cal-head"><h3>Calendário de greens</h3><div><button type="button" onclick="greenMonthMove(-1)" aria-label="Mês anterior">‹</button> <b>'+MES[m]+' '+y+'</b> <button type="button" onclick="greenMonthMove(1)" aria-label="Mês seguinte">›</button></div></div><div class="green-mode"><button class="active" onclick="greenModeSet(&quot;month&quot;)">Mês</button><button onclick="greenModeSet(&quot;week&quot;)">Semanas</button></div><div class="green-calendar">';
-  ['S','T','Q','Q','S','S','D'].forEach(function(x){h+='<span class="weekday">'+x+'</span>'});
-  for(var z=0;z<first;z++)h+='<span class="green-day-empty"></span>';
-  for(var i=1;i<=total;i++){
-    var d=y+'-'+pad(m+1)+'-'+pad(i),r=monthly[d],kind='';
-    if(r&&r.closed){kind=r.profit>0.005?'day-win':r.profit< -0.005?'day-loss':'day-even';if(kind==='day-win')win++;else if(kind==='day-loss')loss++;else even++}
-    else if(r&&r.open)kind='day-open';
-    var detail=r&&r.closed?(r.profit>0?'+':'')+eur(money(r.profit)):(r&&r.open?r.open+' aberta'+(r.open===1?'':'s'):'Sem apostas concluídas');
-    h+='<button type="button" class="green-day '+kind+(d===today()?' day-today':'')+'" onclick="greenOpenDay(&#39;'+d+'&#39;)" title="'+fdate(d)+' · '+detail+'" aria-label="'+fdate(d)+' · '+detail+'"><span class="daynum">'+i+'</span>'+(r&&r.closed?'<small>'+(r.profit>0?'+':'')+Math.round(r.profit)+'€</small>':r&&r.open?'<small>●</small>':'')+'</button>';
-  }
-  h+='</div><div class="green-legend"><span><i style="background:#54b878"></i>Green (dia positivo)</span><span><i style="background:#e16b6b"></i>Red (dia negativo)</span><span><i style="background:#e8ba64"></i>Empate / sem lucro</span><span><i style="background:#eeeae5;border:1px solid #bbb"></i>Sem resultado</span></div><div class="green-summary">'+win+' dias verdes · '+loss+' dias vermelhos · '+even+' dias neutros. Toca num dia para ver as apostas.</div></div></section>';
-  return h;
-}
-function histDots(bets){
-  var a=sortedBets(bets);
-  if(!a.length)return '';
-  var dots=a.map(function(b){
-    var open=b.status==='open',p=profit(b);
-    var c=open?'transparent':b.status==='void'?GC.gray:p>0?GC.green:p<0?GC.red:GC.orange;
-    var st=open?'box-shadow:inset 0 0 0 2px '+GC.orange:'';
-    var tip=fdate(bdate(b))+' · '+(open?'Em aberto':b.status==='void'?'Anulada':gFmt(p,'eur'));
-    return '<span class="hist-dot" style="background:'+c+';'+st+'" title="'+esc(tip)+'"></span>';
-  }).join('');
-  return '<section class="panel-section"><div class="section-title"><h3>Histórico de apostas</h3></div><div class="card hist-card"><div class="hist-dots">'+dots+'</div><div class="gkey"><span><i style="background:'+GC.green+'"></i>Ganha</span><span><i style="background:'+GC.red+'"></i>Perdida</span><span><i style="background:'+GC.gray+'"></i>Anulada</span><span><i style="box-shadow:inset 0 0 0 2px '+GC.orange+'"></i>Aberta</span></div></div></section>';
-}
-function dashboardView(){
-  var b=P().bets,days=DASH_RANGE,chosen=b.filter(function(x){return inRange(x,days)}),A=agg(chosen),B=bankSnapshot(P());
-  var ranges=[["7","7 dias"],["30","30 dias"],["90","90 dias"],["365","365 dias"],["all","Tudo"]];
-  var h='<div class="page-heading"><div><h2>Início</h2><p>Acompanha o essencial num só lugar</p></div><button class="action-btn" onclick="startAdd()">+ Aposta</button></div>'+
-    '<div class="compact-filter"><label>Período <select aria-label="Período do painel" onchange="dashSelect(this.value)">'+ranges.map(function(r){return '<option value="'+r[0]+'"'+(DASH_RANGE===r[0]?' selected':'')+'>'+r[1]+'</option>'}).join('')+'</select></label></div>'+
-    '<div class="stats highlight-stats">'+
-      statMetric('Lucro líquido',eur(A.pr),pctClass(A.pr))+
-      statMetric('ROI',formatPct(roi(A)),pctClass(A.pr))+
-      statMetric('Apostas concluídas',A.n+A.voids)+
-      statMetric('Apostas com lucro',rate(A))+'</div>'+
-    '<p class="fine-meta">'+chosen.filter(function(x){return x.status==='open'}).length+' em aberto · Odd média '+avg(chosen)+' · '+(S.view>0?'Apostas simuladas':'Resultados reais')+'</p>';
-  h+=histDots(chosen);
-  h+='<section class="panel-section"><div class="section-title"><h3>Evolução do lucro</h3></div><div class="card graph-panel">'+chart(sortedBets(chosen.filter(closed)),0)+'</div></section>';
-  h+=greenCalendar();
-  h+='<section class="panel-section"><div class="section-title"><h3>Banca real</h3><button class="link-action" onclick="openBank()">Gerir banca →</button></div><div class="stats bank-quick">'+
-    (B.configured?statMetric('Disponível',eur(B.available),pctClass(B.available))+statMetric('Em aberto',eur(B.committed)):
-      '<div class="card compact-note">Ainda não configuraste a banca. <button class="link-action" onclick="openBank()">Configurar agora →</button></div>')+'</div></section>';
-  h+='<details class="fold backup-fold"><summary>Exportação, importação e segurança</summary>'+backupCard()+'</details>';
-  $("view").innerHTML=h;
-}
-
-function bankSnapshot(p){
-  var bank=p.bank||{initial:null,transactions:[]},configured=bank.initial!==null&&bank.initial!==undefined;
-  var initial=configured?+bank.initial:0;
-  var dep=0,withd=0;(bank.transactions||[]).forEach(function(t){if(t.type==="deposit")dep+=+t.amount;else if(t.type==="withdraw")withd+=+t.amount});
-  var pr=p.bets.reduce(function(n,b){return n+realProfit(b)},0);
-  var committed=p.bets.filter(function(b){return b.status==="open"}).reduce(function(n,b){return n+realStk(b)},0);
-  var equity=initial+dep-withd+pr;
-  return {configured:configured,initial:money(initial),deposits:money(dep),withdrawals:money(withd),profit:money(pr),committed:money(committed),equity:money(equity),available:money(equity-committed)};
-}
-function ledgerEvents(p){
-  var arr=[];
-  (p.bank.transactions||[]).forEach(function(t){arr.push({date:t.date||today(),amount:t.type==="deposit"?+t.amount:-t.amount,descr:t.type==="deposit"?'Depósito':'Levantamento',sort:0,id:t.id})});
-  p.bets.forEach(function(b){arr.push({date:bdate(b),amount:-realStk(b),descr:'Aposta '+(b.legs.length>1?'múltipla':'simples'),sort:1,id:b.id});if(closed(b))arr.push({date:b.settledDate||bdate(b),amount:actualPayout(b),descr:'Retorno da aposta',sort:2,id:b.id})});
-  return arr.sort(function(a,b){return a.date.localeCompare(b.date)||a.sort-b.sort||String(a.id).localeCompare(String(b.id))});
-}
-function moneyGraph(values,baseline){
-  if(values.length<2)return '<p class="mut">Adiciona movimentos ou apostas para ver a evolução.</p>';
-  var W=360,H=145,p=14,lo=Math.min.apply(null,values),hi=Math.max.apply(null,values);if(lo===hi){lo-=1;hi+=1}
-  var x=function(i){return p+(W-2*p)*i/(values.length-1)},y=function(v){return H-p-(v-lo)/(hi-lo)*(H-2*p)};
-  var d=values.map(function(n,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(n).toFixed(1)}).join(' ');
-  return '<svg class="mini-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução do saldo disponível"><line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(baseline)+'" y2="'+y(baseline)+'" stroke="#9aa0a6" stroke-dasharray="5 4"/><path d="'+d+'" fill="none" stroke="#f59e2a" stroke-width="3" stroke-linejoin="round"/></svg><p class="metric-note">Saldo disponível após cada movimento registado. Apostas históricas sem data de liquidação usam a data da aposta.</p>';
-}
-function bankView(){
-  var p=P(),b=p.bank,B=bankSnapshot(p),ev=ledgerEvents(p),v=B.initial,curve=[v];ev.forEach(function(x){v+=x.amount;curve.push(money(v))});
-  var h='<div class="page-heading"><div><h2>Banca real</h2><p>Capital e movimentos da conta</p></div><button class="subtle-btn" onclick="setT(\'dash\')">← Início</button></div><div class="card"><label>Banca inicial (€)<input id="bank_initial" type="number" inputmode="decimal" min="0" step="0.01" value="'+(B.configured?B.initial:'')+'" placeholder="Ex.: 200"></label><button class="pri" onclick="setInitialBank()">Guardar banca inicial</button><p class="metric-note">Este valor é independente da simulação. Define o capital que tinhas antes dos registos de apostas e movimentos.</p></div>';
-  if(B.configured){
-    h+='<div class="stats">'+statMetric('Saldo disponível',eur(B.available),pctClass(B.available))+statMetric('Em aberto',eur(B.committed))
-      +statMetric('Saldo + apostas abertas*',eur(B.equity),pctClass(B.equity))+statMetric('Lucro das apostas',eur(B.profit),pctClass(B.profit))
-      +statMetric('Depósitos',eur(B.deposits))+statMetric('Levantamentos',eur(B.withdrawals))+'</div><p class="mut">*As apostas abertas contam pelo valor apostado, não pelo retorno possível. Não representa uma avaliação de mercado.</p>';
-    if(B.available<0)h+='<p class="vmbn">Atenção: o saldo disponível é negativo. Confirma movimentos e apostas registados.</p>';
-    h+='<h3>Movimentos de banca</h3><div class="card"><div class="row"><label>Tipo<select id="tx_type"><option value="deposit">Depósito</option><option value="withdraw">Levantamento</option></select></label><label>Valor (€)<input id="tx_amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="20,00"></label></div><div class="row"><label>Data<input id="tx_date" type="date" value="'+today()+'"></label><label>Nota<input id="tx_note" placeholder="Opcional"></label></div><button class="pri" onclick="addBankTransaction()">Registar movimento</button></div>';
-    
-    var ts=b.transactions.slice().sort(function(x,y){return (y.date||'').localeCompare(x.date||'')}).slice(0,50);
-    h+='<h3>Histórico de depósitos e levantamentos</h3><div class="card">'+(ts.length?ts.map(function(t){return '<div class="bar"><span>'+fdate(t.date)+' · '+(t.type==='deposit'?'Depósito':'Levantamento')+(t.note?' · '+esc(t.note):'')+'</span><span><b class="'+(t.type==='deposit'?'pos':'neg')+'">'+(t.type==='deposit'?'+':'−')+eur(t.amount)+'</b> <button onclick="removeBankTransaction(\''+t.id+'\')" aria-label="Apagar movimento">✕</button></span></div>'}).join(''):'<p class="mut">Ainda não existem movimentos.</p>')+'</div>';
-  }else h+='<p class="mut">Podes continuar a registar apostas, mas os saldos reais aparecerão depois de definires a banca inicial.</p>';
-  $("view").innerHTML=h;
-}
-function setInitialBank(){var raw=$("bank_initial").value,v=Number(raw);if(raw.trim()===''||!Number.isFinite(v)||v<0)return alert('Indica um valor válido (zero ou superior).');P().bank.initial=money(v);save();bankView()}
-function addBankTransaction(){
-  var p=P(),type=$("tx_type").value,amount=Number($("tx_amount").value),date=$("tx_date").value,note=$("tx_note").value.trim();
-  if(!Number.isFinite(amount)||amount<=0||!date)return alert('Indica um valor positivo e uma data.');
-  if(type==='withdraw'&&amount>bankSnapshot(p).available){if(!confirm('O levantamento é superior ao saldo disponível. Queres registar na mesma?'))return}
-  p.bank.transactions.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6),type:type,amount:money(amount),date:date,note:note});save();bankView();
-}
-function removeBankTransaction(id){if(!confirm('Apagar este movimento?'))return;P().bank.transactions=P().bank.transactions.filter(function(x){return x.id!==id});save();bankView()}
-function tableMetrics(rows){
-  if(!rows.length)return '<p class="mut">Ainda não há dados suficientes.</p>';
-  return '<div class="scroll-table"><table class="tbl"><thead><tr><th>Grupo</th><th>Apostas</th><th>Lucro %</th><th>Lucro (€)</th><th>ROI</th></tr></thead><tbody>'+rows.map(function(r){var a=r[1];return '<tr><td>'+esc(r[0])+'</td><td>'+a.n+'</td><td>'+rate(a)+'</td><td class="'+pctClass(a.pr)+'">'+eur(a.pr)+'</td><td class="'+pctClass(a.pr)+'">'+formatPct(roi(a))+'</td></tr>'}).join('')+'</tbody></table></div>';
-}
-function oddsAnalysisHTML(bs){
-  var bins=[["1,01–1,49",1,1.5],["1,50–1,99",1.5,2],["2,00–2,49",2,2.5],["2,50–2,99",2.5,3],["3,00+",3,Infinity]];
-  var rows=bins.map(function(x){return[x[0],agg(bs.filter(function(b){return b.odd>=x[1]&&b.odd<x[2]}))]});
-  return '<h3>Análise por intervalos de odds</h3><div class="card">'+tableMetrics(rows)+'<p class="metric-note">Odds finais registadas (incluindo bónus). A comparação é descritiva e grupos com poucas apostas são pouco fiáveis.</p></div>';
-}
-function multiAnalysisHTML(bs){
-  var multi=bs.filter(function(b){return b.legs.length>1});
-  var categories=[["2 seleções",2,3],["3 seleções",3,4],["4 seleções",4,5],["5 ou mais",5,Infinity]];
-  var rows=categories.map(function(x){return[x[0],agg(multi.filter(function(b){return b.legs.length>=x[1]&&b.legs.length<x[2]}))]});
-  var counts={won:0,lost:0,void:0,halfwon:0,halflost:0,open:0};multi.forEach(function(b){b.legs.forEach(function(l){counts[l.result||'open']++})});
-  var known=counts.won+counts.lost+counts.void+counts.halfwon+counts.halflost;
-  var recent=sortedBets(multi.filter(function(b){return b.legs.some(function(l){return l.result==='lost'})})).reverse().slice(0,8);
-  return '<h3>Análise detalhada de múltiplas</h3><div class="card"><b>Por número de seleções</b>'+tableMetrics(rows)
-    +'<div class="bar"><span>Odd média das múltiplas</span><b>'+avg(multi)+'</b></div><div class="bar"><span>Múltiplas em aberto</span><b>'+multi.filter(function(b){return b.status==='open'}).length+'</b></div>'
-    +'<h3>Resultados individuais das seleções</h3>'+(known?'<div class="bar"><span>Ganhas / meias ganhas</span><b class="pos">'+counts.won+' / '+counts.halfwon+'</b></div><div class="bar"><span>Perdidas / meias perdidas</span><b class="neg">'+counts.lost+' / '+counts.halflost+'</b></div><div class="bar"><span>Anuladas</span><b>'+counts.void+'</b></div>':'<p class="mut">Sem resultados individuais registados. Abre uma múltipla no Registo e indica o resultado de cada seleção.</p>')
-    +'<p class="metric-note">'+counts.open+' seleções ainda sem resultado individual. Resultados anteriores não são inferidos a partir do resultado da múltipla.</p>'
-    +(recent.length?'<h3>Múltiplas com seleções perdidas</h3>'+recent.map(function(b){return '<div class="bar"><span>'+fdate(bdate(b))+' · '+b.legs.length+' seleções</span><b class="neg">'+b.legs.filter(function(l){return l.result==='lost'}).length+' falhadas</b></div>'}).join(''):'')
-    +'</div>';
-}
-function compareSelect(v){COMPARE_MODE=v;statsView()}
-function comparisonData(){
-  var c=sortedBets(P().bets.filter(closed));var now=new Date(),newer=[],older=[],label1='',label2='';
-  if(COMPARE_MODE==='100'){
-    newer=c.slice(-100);older=c.slice(-200,-100);label1='Últimas 100';label2='100 anteriores';
-  }else if(COMPARE_MODE==='30'){
-    var cur=dateOffset(29),before=dateOffset(59);newer=c.filter(function(b){return bdate(b)>=cur&&bdate(b)<=today()});older=c.filter(function(b){return bdate(b)>=before&&bdate(b)<cur});label1='Últimos 30 dias';label2='30 dias anteriores';
-  }else{
-    var thisM=monthStart(now),lastM=iso(new Date(now.getFullYear(),now.getMonth()-1,1));newer=c.filter(function(b){return bdate(b)>=thisM&&bdate(b)<=today()});older=c.filter(function(b){return bdate(b)>=lastM&&bdate(b)<thisM});label1='Este mês';label2='Mês anterior';
-  }
-  return {first:agg(newer),second:agg(older),firstB:newer,secondB:older,firstLabel:label1,secondLabel:label2};
-}
-function comparisonHTML(){
-  var d=comparisonData(),a=d.first,b=d.second,delta=a.pr-b.pr;
-  var opts=[["month","Este mês vs anterior"],["30","30 dias vs anteriores"],["100","100 apostas vs anteriores"]];
-  var h='<h3>Comparação de períodos</h3><div class="card"><label>Comparar<select onchange="compareSelect(this.value)">'+opts.map(function(x){return '<option value="'+x[0]+'"'+(COMPARE_MODE===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>';
-  h+='<div class="scroll-table"><table class="tbl"><thead><tr><th>Métrica</th><th>'+d.firstLabel+'</th><th>'+d.secondLabel+'</th></tr></thead><tbody>'
-    +'<tr><td>Apostas concluídas</td><td>'+(a.n+a.voids)+'</td><td>'+(b.n+b.voids)+'</td></tr>'
-    +'<tr><td>Lucro</td><td>'+eur(a.pr)+'</td><td>'+eur(b.pr)+'</td></tr>'
-    +'<tr><td>ROI</td><td>'+formatPct(roi(a))+'</td><td>'+formatPct(roi(b))+'</td></tr>'
-    +'<tr><td>Com lucro</td><td>'+rate(a)+'</td><td>'+rate(b)+'</td></tr>'
-    +'<tr><td>Odd média</td><td>'+avg(d.firstB)+'</td><td>'+avg(d.secondB)+'</td></tr></tbody></table></div>'
-    +'<p class="metric-note">Diferença de lucro: <b class="'+pctClass(delta)+'">'+(delta>0?'+':'')+eur(delta)+'</b>. Contagem por data da aposta, não da liquidação. A janela atual pode estar incompleta.</p></div>';
-  return h;
-}
-
-
-/* ---- Separador Gráficos: apenas visualizações, sem tabelas ---- */
-var GRAPH_RANGE="all", GRAPH_KIND="all";
-var GC={green:"#1f9d55",red:"#d93a3a",orange:"#f59e2a",blue:"#4981c8",purple:"#8b63bd",gray:"#a9a6a0",teal:"#11a0a0"};
-function graphRange(v){GRAPH_RANGE=v;ANALYSIS_RANGE=v;graphsView()}
-function graphKind(v){GRAPH_KIND=v;graphsView()}
-function graphCompare(v){COMPARE_MODE=v;graphsView()}
-function graphSection(v){GRAPH_SECTION=v;graphsView()}
-function gFmt(v,kind){if(kind==="eur")return (v>0?"+":"")+eur(v);if(kind==="pct")return (v>0?"+":"")+pc(v)+"%";if(kind==="odd")return o2(v);return String(Math.round(v))}
-function gCard(title,inner,wide){return '<section class="gcard'+(wide?' gwide':'')+'"><h4>'+esc(title)+'</h4>'+inner+'</section>'}
-function gEmpty(msg){return '<div class="gempty">'+esc(msg||'Ainda não existem dados suficientes.')+'</div>'}
-function gBar(rows,kind){
-  rows=rows.filter(function(x){return Number.isFinite(x.value)});
-  if(!rows.length)return gEmpty();
-  var lo=Math.min.apply(null,rows.map(function(x){return x.value}).concat([0])),hi=Math.max.apply(null,rows.map(function(x){return x.value}).concat([0]));
-  var span=Math.max(hi-lo,0.000001),zero=-lo/span*100;
-  return rows.map(function(x){var left=x.value>=0?zero:zero+x.value/span*100,width=Math.abs(x.value)/span*100;
-    return '<div class="gbarrow" title="'+esc(x.label+': '+gFmt(x.value,kind)+(x.count!==undefined?' · '+x.count+' apostas':''))+'">'
-    +'<div class="gbarlabel">'+esc(x.label)+(x.count===undefined?'':'<small>'+x.count+' apostas</small>')+'</div>'
-    +'<div class="gbartrack"><i class="gbarzero" style="left:'+zero.toFixed(3)+'%"></i>'+(width?'<i class="gbarfill" style="left:'+left.toFixed(3)+'%;width:'+width.toFixed(3)+'%;background:'+(x.value>=0?GC.green:GC.red)+'"></i>':'')+'</div>'
-    +'<div class="gbarvalue '+(x.value>=0?'pos':'neg')+'">'+esc(gFmt(x.value,kind))+'</div></div>';}).join('');
-}
-function gColumns(rows,kind){
-  rows=rows.filter(function(x){return Number.isFinite(x.value)});
-  if(!rows.length)return gEmpty();
-  var max=Math.max.apply(null,rows.map(function(x){return Math.abs(x.value)}).concat([0.000001]));
-  return '<div class="gscroll"><div class="gcolumns">'+rows.map(function(x){var h=Math.max(0,Math.min(70,Math.abs(x.value)/max*70));
-     return '<div class="gcolumn" title="'+esc(x.label+': '+gFmt(x.value,kind))+'"><div class="gcolvalue '+(x.value>=0?'pos':'neg')+'">'+esc(gFmt(x.value,kind))+'</div>'
-        +'<div class="gcolpositive">'+(x.value>0?'<div class="gcolbar" style="height:'+h+'px;background:'+GC.green+'"></div>':'')+'</div>'
-        +'<div class="gcolnegative">'+(x.value<0?'<div class="gcolbar" style="height:'+h+'px;background:'+GC.red+'"></div>':'')+'</div>'
-        +'<div class="gcollabel">'+esc(x.label)+'</div></div>';
-  }).join('')+'</div></div>';
-}
-function gDonut(rows){
-  rows=rows.filter(function(r){return r.value>0});if(!rows.length)return gEmpty();
-  var total=rows.reduce(function(s,r){return s+r.value},0),circ=2*Math.PI*61,pos=0;
-  var circles=rows.map(function(r,i){var length=r.value/total*circ,off=pos;pos+=length;
-    return '<circle cx="86" cy="86" r="61" fill="none" stroke="'+(r.color||GC.orange)+'" stroke-width="22" stroke-dasharray="'+length.toFixed(3)+' '+(circ-length).toFixed(3)+'" stroke-dashoffset="'+(-off).toFixed(3)+'" transform="rotate(-90 86 86)"><title>'+esc(r.label+': '+r.value+' ('+pc(r.value/total*100)+'%)')+'</title></circle>';
-  }).join('');
-  return '<div class="gdonut"><svg viewBox="0 0 172 172" role="img" aria-label="Distribuição de '+total+' resultados">'
-   +'<circle cx="86" cy="86" r="61" fill="none" stroke="#e2ded8" stroke-width="22"/>'+circles
-   +'<text x="86" y="83" text-anchor="middle" font-size="23" font-weight="700" fill="#0e1a2b">'+total+'</text><text x="86" y="102" text-anchor="middle" font-size="11" fill="#6b7280">registos</text></svg>'
-   +'<div class="glegend">'+rows.map(function(r){return '<div class="glegenditem"><span class="gswatch" style="background:'+(r.color||GC.orange)+'"></span><span>'+esc(r.label)+'</span><b>'+r.value+'</b></div>'}).join('')+'</div></div>';
-}
-function gLine(values,labels,kind,col){
-  if(values.length<2)return gEmpty('São precisos dois ou mais pontos para o gráfico de evolução.');
-  var src=values,lab=labels||[],maxPoints=160;
-  if(src.length>maxPoints){var ids=[];for(var i=0;i<maxPoints;i++)ids.push(Math.round(i*(src.length-1)/(maxPoints-1)));values=ids.map(function(i){return src[i]});lab=ids.map(function(i){return labels[i]})}
-  var W=560,H=208,L=50,R=14,T=14,B=29,vmin=Math.min.apply(null,values.concat([0])),vmax=Math.max.apply(null,values.concat([0]));
-  if(vmin===vmax){vmin-=1;vmax+=1}var pad=(vmax-vmin)*0.08;vmin-=pad;vmax+=pad;
-  var x=function(i){return L+(W-L-R)*i/(values.length-1)},y=function(v){return H-B-(H-T-B)*(v-vmin)/(vmax-vmin)};
-  var p=values.map(function(v,i){return(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)}).join(' ');
-  var grid=[vmin,(vmin+vmax)/2,vmax].map(function(v){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d5d1cb" stroke-dasharray="3 4"/><text x="'+(L-5)+'" y="'+(y(v)+3)+'" text-anchor="end" fill="#6b7280" font-size="11">'+esc(kind==='eur'?o2(v):kind==='pct'?pc(v)+'%':String(Math.round(v)))+'</text>'}).join('');
-  var mark=[0,Math.floor((values.length-1)/2),values.length-1].map(function(i){return '<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle" fill="#6b7280" font-size="11">'+esc(String(lab[i]||i+1).slice(0,15))+'</text>'}).join('');
-  return '<svg class="gline" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de evolução">'+grid+'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#bcb7b0" stroke-width="1.3"/>'
-   +'<path d="'+p+'" stroke="'+(col||GC.orange)+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>'
-   +'<circle cx="'+x(values.length-1)+'" cy="'+y(values[values.length-1])+'" r="4" fill="'+(col||GC.orange)+'"><title>'+esc(gFmt(values[values.length-1],kind))+'</title></circle>'+mark+'</svg>';
-}
-function gRecent(bets){
-  if(!bets.length)return gEmpty();
-  var a=sortedBets(bets).slice(-84);return '<div class="gdots">'+a.map(function(b){var c=b.status==='void'?GC.gray:profit(b)>0?GC.green:profit(b)<0?GC.red:GC.orange;
-    return '<span class="gdot" style="background:'+c+'" title="'+esc(fdate(bdate(b))+' · '+gFmt(profit(b),'eur'))+'"></span>'}).join('')+'</div><div class="gkey"><span><i style="background:'+GC.green+'"></i>Lucro</span><span><i style="background:'+GC.red+'"></i>Prejuízo</span><span><i style="background:'+GC.gray+'"></i>Anulada</span></div>';
-}
-function gHeatmap(bets){
-  if(!bets.length)return gEmpty();
-  var map={};bets.forEach(function(b){var d=bdate(b);map[d]=(map[d]||0)+profit(b)});
-  var cells=[],max=Math.max.apply(null,Object.keys(map).map(function(d){return Math.abs(map[d])}).concat([1]));
-  var end=new Date();end.setHours(12,0,0,0);end.setDate(end.getDate()+6-((end.getDay()+6)%7)); // domingo desta semana
-  var start=new Date(end);start.setDate(end.getDate()-83);
-  for(var i=0;i<84;i++){var d=new Date(start);d.setDate(start.getDate()+i);var key=iso(d),v=map[key],intensity=v===undefined?0:Math.max(0.22,Math.min(1,Math.abs(v)/max)),color=v===undefined?'#e2ded8':v>=0?'rgba(31,157,85,'+intensity.toFixed(2)+')':'rgba(217,58,58,'+intensity.toFixed(2)+')';
-    cells.push('<span style="background:'+color+'" title="'+esc(fdate(key)+': '+(v===undefined?'sem apostas concluídas':gFmt(v,'eur')))+'"></span>')}
-  return '<div class="gheat">'+cells.join('')+'</div><div class="gkey"><span>Há 12 semanas</span><span>Hoje →</span></div><div class="gkey"><span><i style="background:'+GC.red+'"></i>Prejuízo</span><span><i style="background:#e2ded8"></i>Sem registos</span><span><i style="background:'+GC.green+'"></i>Lucro</span></div>';
-}
-function gGroup(title,items){return '<h3 class="ggroup">'+title+'</h3><div class="ggrid">'+items.join('')+'</div>'}
-function graphsView(){
-  var all=P().bets,bs=all.filter(function(b){return inRange(b,GRAPH_RANGE)&&(GRAPH_KIND==='all'||(GRAPH_KIND==='single'?b.legs.length===1:b.legs.length>1))}),settled=sortedBets(bs.filter(closed)),decided=bs.filter(function(b){return closed(b)&&b.status!=='void'}),a=agg(bs);
-  var types=[["all","Todas"],["single","Simples"],["multi","Múltiplas"]];
-  var sections=[["time","Desempenho"],["odds","Odds"],["markets","Mercados"],["multi","Múltiplas"],["bank","Banca"],["compare","Comparação"]];
-  var head=analysisHeader()+'<div class="graph-toolbar"><label>Mostrar <select aria-label="Tema dos gráficos" onchange="graphSection(this.value)">'+sections.map(function(x){return '<option value="'+x[0]+'"'+(GRAPH_SECTION===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label><label>Tipo de aposta <select aria-label="Tipo de aposta dos gráficos" onchange="graphKind(this.value)">'+types.map(function(x){return '<option value="'+x[0]+'"'+(GRAPH_KIND===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div>';
-  if(!bs.length){$("view").innerHTML=head+gEmpty('Não existem apostas para estes filtros.');return}
-  var groups=[],cumulative=[0],drawdown=[0],labels=['Início'],peak=0,cum=0;
-  settled.forEach(function(b){cum+=profit(b);peak=Math.max(peak,cum);cumulative.push(money(cum));drawdown.push(money(cum-peak));labels.push(fdate(bdate(b)))});
-  // grupos mensais, dias da semana e categorias
-  var byMonth={},byDay={},bySport={},byMarket={},byTeam={},bySize={};
-  var weekdays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-  bs.forEach(function(b){
-    var m=bdate(b).slice(0,7),dt=bdate(b).split('-'),wd=(new Date(+dt[0],+dt[1]-1,+dt[2]).getDay()+6)%7;
-    (byMonth[m]=byMonth[m]||[]).push(b);(byDay[wd]=byDay[wd]||[]).push(b);
-    var sp=b.legs.map(function(l){return l.sport||'Futebol'}),sport=sp.every(function(x){return x===sp[0]})?sp[0]:'Misto';
-    (bySport[sport]=bySport[sport]||[]).push(b);
-    if(b.legs.length===1){var l=b.legs[0];(byMarket[l.market||'Sem mercado']=byMarket[l.market||'Sem mercado']||[]).push(b);
-      [l.t1,l.t2].forEach(function(t){if(t)(byTeam[t]=byTeam[t]||[]).push(b)})}
-    if(b.legs.length>1)(bySize[b.legs.length]=bySize[b.legs.length]||[]).push(b);
-  });
-  var monthRows=Object.keys(byMonth).sort().slice(-12).map(function(k){return {label:k.slice(5)+'/'+k.slice(2,4),value:money(agg(byMonth[k]).pr)}});
-  var dayRows=weekdays.map(function(n,i){return {label:n,value:money(agg(byDay[i]||[]).pr)}});
-  var dayRoi=weekdays.map(function(n,i){var r=agg(byDay[i]||[]);return r.n?{label:n,value:roi(r),count:r.n}:null}).filter(Boolean);
-  var outcome=[['Ganhas',GC.green,bs.filter(function(b){return b.status==='won'}).length],['Perdidas',GC.red,bs.filter(function(b){return b.status==='lost'}).length],['Parciais',GC.orange,bs.filter(function(b){return b.status==='partial'}).length],['Cash out',GC.blue,bs.filter(function(b){return b.status==='cashout'}).length],['Anuladas',GC.gray,bs.filter(function(b){return b.status==='void'}).length],['Em aberto',GC.purple,bs.filter(function(b){return b.status==='open'}).length]].map(function(x){return {label:x[0],color:x[1],value:x[2]}});
-  groups.push(gGroup('Desempenho ao longo do tempo',[
-    gCard('Lucro acumulado',gLine(cumulative,labels,'eur',GC.orange),true),
-    gCard('Lucro por mês (até 12 meses)',gColumns(monthRows,'eur')),
-    gCard('Lucro por dia da semana',gColumns(dayRows,'eur')),
-    gCard('ROI por dia da semana',gBar(dayRoi,'pct')),
-    gCard('Resultados das apostas',gDonut(outcome)),
-    gCard('Últimas 84 apostas concluídas',gRecent(settled)),
-    gCard('Mapa diário de lucro/prejuízo (12 semanas)',gHeatmap(settled),true)
-  ]));
-  var bins=[['1,01–1,49',1,1.5],['1,50–1,99',1.5,2],['2,00–2,49',2,2.5],['2,50–2,99',2.5,3],['3,00+',3,Infinity]],binsData=bins.map(function(x){var a=bs.filter(function(b){return b.odd>=x[1]&&b.odd<x[2]}),r=agg(a);return {label:x[0],all:a.length,stats:r}});
-  groups.push(gGroup('Odds e valores das apostas',[
-    gCard('Lucro por intervalo de odds',gBar(binsData.filter(function(x){return x.stats.n}).map(function(x){return {label:x.label,value:money(x.stats.pr),count:x.stats.n}}),'eur')),
-    gCard('ROI por intervalo de odds',gBar(binsData.filter(function(x){return x.stats.n}).map(function(x){return {label:x.label,value:roi(x.stats),count:x.stats.n}}),'pct')),
-    gCard('Apostas com lucro por intervalo de odds',gBar(binsData.filter(function(x){return x.stats.n}).map(function(x){return {label:x.label,value:x.stats.w/x.stats.n*100,count:x.stats.n}}),'pct')),
-    gCard('Distribuição das odds registadas',gDonut(binsData.map(function(x,i){return {label:x.label,value:x.all,color:[GC.orange,GC.blue,GC.green,GC.purple,GC.teal][i]}})))
-  ]));
-  var stakeBreaks=[['Até 5 €',0,5.001],['5–10 €',5.001,10.001],['10–20 €',10.001,20.001],['20–50 €',20.001,50.001],['50–100 €',50.001,100.001],['Mais de 100 €',100.001,Infinity]];
-  groups.push(gGroup('Mercados e características',[
-    gCard('Distribuição dos valores apostados',gColumns(stakeBreaks.map(function(x){return {label:x[0],value:bs.filter(function(b){return b.stake>=x[1]&&b.stake<x[2]}).length}}),'count')),
-    gCard('ROI: simples e múltiplas',gBar([['Simples',bs.filter(function(b){return b.legs.length===1})],['Múltiplas',bs.filter(function(b){return b.legs.length>1})]].map(function(x){var r=agg(x[1]);return r.n?{label:x[0],value:roi(r),count:r.n}:null}).filter(Boolean),'pct')),
-    gCard('Lucro por desporto',gBar(Object.keys(bySport).map(function(k){var r=agg(bySport[k]);return {label:k,value:money(r.pr),count:r.n}}).filter(function(x){return x.count}).sort(function(x,y){return y.value-x.value}).slice(0,9),'eur')),
-    gCard('Tipos de apostas mais frequentes',gBar(marketFrequency(bs).slice(0,12).map(function(r){return {label:r.label,value:r.count}}),'count')),
-    gCard('Lucro por mercado (apostas simples)',gBar(Object.keys(byMarket).map(function(k){var r=agg(byMarket[k]);return {label:k,value:money(r.pr),count:r.n}}).filter(function(x){return x.count}).sort(function(x,y){return y.value-x.value}).slice(0,10),'eur')),
-    gCard('Lucro por equipa (apostas simples)',gBar(Object.keys(byTeam).map(function(k){var r=agg(byTeam[k]);return {label:k,value:money(r.pr),count:r.n}}).filter(function(x){return x.count}).sort(function(x,y){return y.value-x.value}).slice(0,10),'eur'))
-  ]));
-  var multiple=bs.filter(function(b){return b.legs.length>1}),byLeg={open:0,won:0,lost:0,void:0,halfwon:0,halflost:0};multiple.forEach(function(b){b.legs.forEach(function(l){var k=l.result||'open';if(byLeg[k]!==undefined)byLeg[k]++})});
-  var sizeRows=Object.keys(bySize).sort(function(x,y){return +x-+y}).map(function(k){var r=agg(bySize[k]);return {label:k+' sel.',value:money(r.pr),count:r.n}}).filter(function(x){return x.count});
-  groups.push(gGroup('Apostas múltiplas',[
-    gCard('Lucro por número de seleções',gBar(sizeRows,'eur')),
-    gCard('ROI por número de seleções',gBar(sizeRows.map(function(x){var r=agg(bySize[parseInt(x.label,10)]);return {label:x.label,value:roi(r),count:r.n}}),'pct')),
-    gCard('Estado individual das seleções',gDonut([['Ganhas','won',GC.green],['Perdidas','lost',GC.red],['Anuladas','void',GC.gray],['Meia ganha','halfwon',GC.orange],['Meia perdida','halflost',GC.purple],['Por indicar','open',GC.blue]].map(function(x){return {label:x[0],value:byLeg[x[1]],color:x[2]}})))
-  ]));
-  var bank=bankSnapshot(P());if(bank.configured){
-    var events=ledgerEvents(P()),v=bank.initial,series=[v],dates=['Inicial'];events.forEach(function(x){v+=x.amount;series.push(money(v));dates.push(fdate(x.date))});
-    var tx=(P().bank.transactions||[]).filter(function(t){return GRAPH_RANGE==='all'||t.date>=dateOffset(+GRAPH_RANGE-1)});
-    var dep=tx.filter(function(t){return t.type==='deposit'}).reduce(function(s,t){return s+ +t.amount},0),withd=tx.filter(function(t){return t.type==='withdraw'}).reduce(function(s,t){return s+ +t.amount},0);
-    groups.push(gGroup('Banca real',[
-      gCard('Saldo disponível ao longo dos movimentos',gLine(series,dates,'eur',GC.orange),true),
-      gCard('Depósitos e levantamentos (período selecionado)',gColumns([{label:'Depósitos',value:money(dep)},{label:'Levantamentos',value:-money(withd)}],'eur'))
-    ]));
-  }
-  if(GRAPH_KIND==='all'){
-    var compares=[["month","Este mês / anterior"],["30","30 dias / anteriores"],["100","100 apostas / anteriores"]];
-    var cd=comparisonData();
-    groups.push('<h3 class="ggroup">Comparação de períodos</h3><div class="gfilters"><label>Escolher períodos<select onchange="graphCompare(this.value)">'+compares.map(function(x){return '<option value="'+x[0]+'"'+(COMPARE_MODE===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div><div class="ggrid">'+
-     gCard('Lucro: períodos comparados',gBar([{label:cd.firstLabel,value:money(cd.first.pr)},{label:cd.secondLabel,value:money(cd.second.pr)}],'eur'))+
-     gCard('ROI: períodos comparados',gBar([{label:cd.firstLabel,value:roi(cd.first)},{label:cd.secondLabel,value:roi(cd.second)}].filter(function(x){return Number.isFinite(x.value)}),'pct'))+'</div>');
-  }
-  var keys=['time','odds','markets','multi'];
-  if(bank.configured)keys.push('bank');
-  if(GRAPH_KIND==='all')keys.push('compare');
-  var at=keys.indexOf(GRAPH_SECTION);
-  var content=at>=0?groups[at]:gEmpty(GRAPH_SECTION==='bank'?'Configura a banca no Início para veres estes gráficos.':'Seleciona «Todas» no tipo de aposta para comparar períodos.');
-  $("view").innerHTML=head+content;
-}
-
-vmApply();app();
+$('save').addEventListener('click',function(){
+  var i=num($('inn').value),o=num($('out').value),st=$('stake').value;
+  if(kind==='cash'&&st==='outro')st=$('other').value.trim()||'outro';
+  if(i===null||i<0||o===null||o<0){$('msg').textContent='Preenche os dois valores (usa 0 se for caso disso).';return}
+  if(!$('date').value){$('msg').textContent='Falta a data.';return}
+  var rec={id:editId||Date.now(),date:$('date').value,kind:kind,stake:kind==='cash'?st:'',inn:i,out:o,note:$('note').value.trim(),dur:+$('dur').value};
+  if(editId)S.sessions=S.sessions.map(function(x){return x.id===editId?rec:x});else S.sessions.push(rec);
+  save();closeSheet();all();
+});
+$('del').addEventListener('click',function(){
+  if(!armed){armed=true;this.textContent='Tens a certeza? Toca para apagar';this.className='del arm';return}
+  S.sessions=S.sessions.filter(function(x){return x.id!==editId});save();closeSheet();all();
+});
+all();
+})();
 </script>
 </body>
 </html>
